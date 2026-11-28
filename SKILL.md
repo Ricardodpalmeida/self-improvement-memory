@@ -1,6 +1,6 @@
 ---
 name: self-improvement-memory
-description: "Self-Improvement Memory (SIM) for agents: records fixes for recurring problems, what was tried, why, what it was expected to fix and what actually happened. Use when diagnosing a problem that came back (a silent bot, a failing cron, release or pipeline run, an error seen before) and before or after changing an agent's config, instructions, skills, schedules or tooling."
+description: "Self-Improvement Memory (SIM) for agents: records fixes for recurring problems, what was tried, why, what it was expected to fix and what actually happened. Use when diagnosing a problem that came back (a silent bot, a failing cron, release or pipeline run, an error seen before) and before or after changing an agent's config, instructions, skills, schedules or tooling. Based on the paper Self-Improvement Memory Enables Continual Recursive Self-Improvement (Yu et al., 2026)."
 license: MIT-0
 metadata:
   {
@@ -14,9 +14,13 @@ metadata:
 
 # Self-Improvement Memory (SIM)
 
-The harness is everything around the model: config, bootstrap files such as AGENTS.md, skills, schedules, plugins and the scripts an agent runs. When it breaks, the fix usually lands in the harness, and the reasoning behind it is forgotten by the next session. This memory keeps, for each recurring problem, every change tried, why, what it was expected to fix and what actually happened. It applies Self-Improvement Memory (Yu et al., arXiv:2611.18856): keep the evidence, not only the diagnosis.
+The harness is everything around the model: config, bootstrap files such as AGENTS.md, skills, schedules, plugins and the scripts an agent runs. When it breaks, the fix usually lands in the harness, and the reasoning behind it is forgotten by the next session. This memory keeps, for each recurring problem, every change tried, why, what it was expected to fix and what actually happened. Keep the evidence, not only the diagnosis.
 
 Typical triggers: a bot or agent goes silent again, a cron, release or publication run fails again, an error that was seen before, or a question about what was already tried.
+
+## Research basis
+
+Based on the paper [*Self-Improvement Memory Enables Continual Recursive Self-Improvement*](https://arxiv.org/abs/2611.18856) (Yu et al., 2026). This skill is an independent adaptation for everyday agent maintenance, not affiliated with or endorsed by the authors or their employers.
 
 ## Where the memory lives
 
