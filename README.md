@@ -6,6 +6,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT-0" src="https://img.shields.io/badge/license-MIT--0-1F5AA6?style=flat-square"></a>
   <a href="https://github.com/Ricardodpalmeida/self-improvement-memory/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Ricardodpalmeida/self-improvement-memory?style=flat-square&amp;color=1F5AA6"></a>
+  <a href="https://github.com/Ricardodpalmeida/self-improvement-memory/actions/workflows/check.yml"><img alt="Check skill CI" src="https://github.com/Ricardodpalmeida/self-improvement-memory/actions/workflows/check.yml/badge.svg?branch=main"></a>
   <img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-18191B?style=flat-square">
   <img alt="Works with Claude Code, Codex, GitHub Copilot and OpenClaw" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20OpenClaw-6B7280?style=flat-square">
   <a href="https://clawhub.ai/ricardodpalmeida/skills/self-improvement-memory"><img alt="On ClawHub" src="https://img.shields.io/badge/ClawHub-self--improvement--memory-6B7280?style=flat-square"></a>
