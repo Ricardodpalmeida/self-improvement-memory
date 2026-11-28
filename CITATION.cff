@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata in this file.
+type: software
+title: Self-Improvement Memory (SIM)
+authors:
+- given-names: Ricardo
+  family-names: Pacheco Almeida
+version: 1.2.1
+date-released: '2026-11-28'
+license: MIT-0
+repository-code: https://github.com/Ricardodpalmeida/self-improvement-memory
+url: https://ricardodpalmeida.github.io/self-improvement-memory/
+references:
+- type: article
+  title: Self-Improvement Memory Enables Continual Recursive Self-Improvement
+  authors:
+  - family-names: Yu
+    given-names: Xin
+  - family-names: Xia
+    given-names: Fei
+  - family-names: Pan
+    given-names: Jiaqi
+  - family-names: Tang
+    given-names: Youbao
+  - family-names: Liu
+    given-names: Chengzhi
+  - family-names: Yu
+    given-names: Adams
+  - family-names: Jiang
+    given-names: Sicong
+  - family-names: Chen
+    given-names: Yanfei
+  - family-names: Xue
+    given-names: Lingzhou
+  - family-names: Yu
+    given-names: Ting
+  year: 2026
+  url: https://arxiv.org/abs/2611.18856
+- type: article
+  title: 'Forget Freely, Grep Later: Lossless, Index-Free Memory for Long-Horizon
+    LLM Agents'
+  authors:
+  - family-names: Yang
+    given-names: Ziyan
+  - family-names: Shi
+    given-names: Taiwei
+  - family-names: Zhao
+    given-names: Jieyu
+  year: 2026
+  url: https://arxiv.org/abs/2611.25123

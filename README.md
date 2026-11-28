@@ -5,6 +5,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT-0" src="https://img.shields.io/badge/license-MIT--0-1F5AA6?style=flat-square"></a>
+  <a href="https://github.com/Ricardodpalmeida/self-improvement-memory/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Ricardodpalmeida/self-improvement-memory?style=flat-square&amp;color=1F5AA6"></a>
   <img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-18191B?style=flat-square">
   <img alt="Works with Claude Code, Codex, GitHub Copilot and OpenClaw" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20OpenClaw-6B7280?style=flat-square">
   <a href="https://clawhub.ai/ricardodpalmeida/skills/self-improvement-memory"><img alt="On ClawHub" src="https://img.shields.io/badge/ClawHub-self--improvement--memory-6B7280?style=flat-square"></a>
@@ -28,6 +29,8 @@ This skill applies that record to everyday agent maintenance and stores it the s
 1. **Before a change** the agent reads `index.md` and searches the notes for the symptom. If a note fits, it reads the attempts as evidence, not orders, and weighs each by how close its agent, model and version are. A direction that already failed is retried only with new evidence. Before removing a rule, it reads why the rule was added.
 2. **Before the test** it appends the attempt with what it changes, why and what it predicts, written as checks that can pass or fail.
 3. **After validation** it sorts each check into fixed, missed or still open, with evidence from outside the change (a test, a real run, a log or a person, never the agent's own word), and updates the note's line in the index in the same change.
+
+See the [example memory folder](examples/sim/) for a resolved problem and an open prediction.
 
 Notes are append only. A replaced fix stays in the note, so the next reader sees what was tried and why it went. `scripts/check_sim.py` checks, read-only, that the index and the notes agree and lists the predictions still open.
 

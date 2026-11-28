@@ -1,0 +1,23 @@
+name: Idea
+description: Suggest an improvement and explain the problem it solves.
+title: '[Idea]: '
+body:
+- type: markdown
+  attributes:
+    value: Keep examples public or invented. Do not include private operational data.
+- type: textarea
+  id: problem
+  attributes:
+    label: What problem would this solve?
+  validations:
+    required: true
+- type: textarea
+  id: idea
+  attributes:
+    label: What would you change?
+  validations:
+    required: true
+- type: textarea
+  id: validation
+  attributes:
+    label: How could we check whether it helps?

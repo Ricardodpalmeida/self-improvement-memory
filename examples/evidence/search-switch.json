@@ -1,0 +1,43 @@
+{
+  "scenario": "invented local HTTP fixture; no production provider",
+  "run_id": "search-demo-20261128T185403Z",
+  "executed_at": "2026-11-28T18:54:03.162520+00:00",
+  "fixture_sha256": "d13de2d6c6984a80a9cee4f53c7cc2182fb070f1883ad3b857047f5af2dd3875",
+  "baseline": {
+    "outcome": "timeout",
+    "elapsed_seconds": 0.1625
+  },
+  "attempt_increase_timeout": {
+    "observation": {
+      "outcome": "timeout",
+      "elapsed_seconds": 0.7512
+    },
+    "prediction_passed": false
+  },
+  "attempt_switch_provider": {
+    "observation": {
+      "outcome": "response",
+      "elapsed_seconds": 0.0017,
+      "data": {
+        "results": [
+          {
+            "id": "fixture-document",
+            "title": "Example knowledge document"
+          }
+        ]
+      }
+    },
+    "predictions": {
+      "request_completes": true,
+      "expected_document_returned": true
+    }
+  },
+  "fixture_checks": {
+    "baseline_times_out": true,
+    "higher_timeout_still_times_out": true,
+    "replacement_provider_responds": true,
+    "expected_document_returned": true
+  },
+  "passed": 4,
+  "total": 4
+}

@@ -1,0 +1,42 @@
+name: Problem with the skill
+description: Report a reproducible problem with the instructions, templates or consistency
+  check.
+title: '[Problem]: '
+body:
+- type: markdown
+  attributes:
+    value: Do not include credentials, personal data, private memory notes or full
+      logs. Share only a minimal redacted example.
+- type: input
+  id: agent
+  attributes:
+    label: Agent and version
+    description: Which agent or host are you using?
+  validations:
+    required: true
+- type: input
+  id: skill-version
+  attributes:
+    label: Skill version
+    description: Which release or commit is installed?
+  validations:
+    required: true
+- type: textarea
+  id: happened
+  attributes:
+    label: What happened?
+    description: Include the steps needed to reproduce it.
+  validations:
+    required: true
+- type: textarea
+  id: said
+  attributes:
+    label: What did the skill or agent say?
+    description: Quote the relevant recommendation or error, with private details
+      removed.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: What did you expect?

@@ -1,0 +1,55 @@
+name: Check skill
+'on': [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install YAML parser
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.4
+      - name: Validate skill frontmatter
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import yaml
+          text = Path('SKILL.md').read_text()
+          assert text.splitlines()[0] == '---'
+          metadata = yaml.safe_load(text.split('---', 2)[1])
+          assert metadata['name'] == 'self-improvement-memory'
+          print('Skill frontmatter is valid.')
+          PYTHON
+      - name: Check the example memory
+        run: python3 scripts/check_sim.py examples/sim
+      - name: Reject a missing index entry
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+          with tempfile.TemporaryDirectory(prefix='sim-check-') as temporary:
+              target = Path(temporary) / 'sim'
+              shutil.copytree('examples/sim', target)
+              index = target / 'index.md'
+              lines = index.read_text().splitlines()
+              remove = next(i for i, line in enumerate(lines) if line.startswith('| [P-'))
+              lines.pop(remove)
+              index.write_text(chr(10).join(lines) + chr(10))
+              result = subprocess.run([sys.executable, 'scripts/check_sim.py', str(target)], capture_output=True, text=True)
+              assert result.returncode == 1, result.stdout + result.stderr
+              assert 'no line in index.md' in result.stdout, result.stdout
+              print('Missing index entry correctly rejected.')
+          PYTHON
+      - name: Reproduce the local example evidence
+        run: python3 examples/reproduce_search_case.py
