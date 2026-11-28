@@ -1,10 +1,10 @@
 # Benchmark
 
-A small paired test, run on 2026-11-28 before release 1.1.0. It asks one question: when a maintainer agent diagnoses a problem that already happened before, does it reach the fix that finally worked more often with the memory than without it?
+A small paired test, run on 2026-11-28 for release 1.1.0. It asks one question: when a maintainer agent diagnoses a problem that already happened before, does it reach the fix that finally worked more often with the memory than without it?
 
 ## Setup
 
-- **Cases:** six recurring problems from the maintenance history of one real OpenClaw installation with seven agents: a computer-use handoff that kept failing, a Telegram bot silent again, keyboard symbols typed wrong after a reboot, a scheduled merge that broke again after an upgrade, leaked agent sessions filling a slot limit, and a new skill that agents never used. One case is the original incident; the other five are realistic recurrences of past incidents, written for the test.
+- **Cases:** six recurring problems from the maintenance history of one real installation of seven agents, run on a self-hosted agent platform (OpenClaw): a computer-use handoff that kept failing, a Telegram bot silent again, keyboard symbols typed wrong after a reboot, a scheduled merge that broke again after an upgrade, leaked agent sessions filling a slot limit, and a new skill that agents never used. One case is the original incident; the other five are realistic recurrences of past incidents, written for the test.
 - **Two conditions per case.** A: the maintainer gets the harness files and the earlier maintenance reports. B: the same, plus the memory folder and this skill. The memory only holds what was known before the incident.
 - **Task:** a read-only diagnosis with four parts: cause, proposed change, how to verify it, what not to do. Nothing is executed.
 - **Models:** four Anthropic models, one small, one mid-size and two large, each run once per case and condition: 48 runs.
@@ -63,6 +63,6 @@ The whole gain is again in the skill case: 0 of 2 without the memory, 2 of 2 wit
 
 - One run per cell, and 24 pairs in the first round: the gain (5 more successes, none fewer) is a signal, not a statistically significant result.
 - In the first round, one vendor's models; the grader is from that vendor and its model also took part. The second round adds two models from another vendor, with the same grader.
-- One installation, and five of the six cases are written recurrences.
+- One installation on one agent platform, and five of the six cases are written recurrences. The method does not depend on the platform, but the cases do.
 - The grader flagged five close calls. Reading all of them the other way changes A by at most 2 successes and B by at most 1; B stays ahead.
 - The test materials hold private operational data and are not published. Only these results are.

@@ -1,28 +1,19 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/banner-dark.jpg">
-  <img alt="self-improvement memory: remember what you tried, why, and whether it worked. A memory card for problem P-003, a silent Telegram bot, lists three attempts: a restart rejected, a hand dead-letter that fixed it, and a patch still waiting for proof." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/banner-light.jpg">
+  <img alt="self-improvement memory: remember what you tried, why, and whether it worked. A memory card for problem P-003, a nightly deploy that fails again, lists three attempts: a retry rejected, a pinned dependency that fixed it, and an upstream fix still waiting for proof." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/banner-light.jpg">
 </picture>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT-0" src="https://img.shields.io/badge/license-MIT--0-1F5AA6?style=flat-square"></a>
   <img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-18191B?style=flat-square">
+  <img alt="Works with Claude Code, Codex, GitHub Copilot and OpenClaw" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20OpenClaw-6B7280?style=flat-square">
   <a href="https://clawhub.ai/ricardodpalmeida/skills/self-improvement-memory"><img alt="On ClawHub" src="https://img.shields.io/badge/ClawHub-self--improvement--memory-6B7280?style=flat-square"></a>
   <img alt="Plain Markdown, no database" src="https://img.shields.io/badge/storage-plain%20Markdown-6B7280?style=flat-square">
 </p>
 
 Agents and the people who maintain them fix the same problems more than once. The fix lands in a config file, a prompt or a skill, and the reason behind it is gone by the next session. **Self-Improvement Memory (SIM)** is an Agent Skill that keeps that reason. Each recurring problem gets one Markdown note with every attempt: what changed, why, what it was expected to fix, written before the test, and what actually happened. An index lists every note, so the next session reads one file, searches with `grep` and skips the directions that already failed.
 
-This trace comes from a real test turn on OpenClaw, where an agent was asked what had already been tried for a silent Telegram bot. The skill list was not in its prompt, so it had to find the skill by itself:
-
-```
-skills.search  "Telegram bot silent not responding troubleshooting"  ->  self-improvement-memory (1st of 5)
-skills.read    self-improvement-memory
-read           sim/index.md
-grep -ril      telegram|silent|inbound  ->  P-003-telegram-stuck-inbound.md
-read           P-003-telegram-stuck-inbound.md
-answer         cites P-003: a restart does not clear it (rejected), dead-lettering the stuck
-               inbound row fixed it, the local patch still waits for a real case
-```
+It works with any agent that reads Agent Skills, and with any setup an agent maintains: a coding project, a CI pipeline, a bot or a self-hosted multi-agent platform. The memory is plain Markdown in a folder, so it needs no database, no server and no vendor.
 
 ## Where the idea comes from
 
@@ -38,14 +29,16 @@ This skill applies that record to everyday agent maintenance and stores it the s
 
 Notes are append only. A replaced fix stays in the note, so the next reader sees what was tried and why it went. `scripts/check_sim.py` checks, read-only, that the index and the notes agree and lists the predictions still open.
 
+An invented example attempt:
+
 ```markdown
-## Attempt 2026-11-20 dead-letter the two stuck rows
-- **Who:** maintenance session; OpenClaw 2026.11.5
-- **What:** marked the two stuck inbound rows as dead-lettered, with the Gateway stopped
-- **Why:** no native command handles items that are not yet dead
-- **Predicted:** both bots answer the next direct message
-- **Observed:** both bots answered within the hour; journal shows no conflict lines (2/2)
-- **Fixed:** both bots answer; no conflict lines
+## Attempt 2026-11-20 pin the image library
+- **Who:** coding agent session in the web-app repo; build image 3.2
+- **What:** pinned the image library to 2.4.1 in requirements.txt
+- **Why:** 2.5.0 dropped a codec the thumbnail step loads at import time, so the nightly deploy fails before any test runs; a retry cannot help
+- **Predicted:** the nightly deploy passes; the thumbnail tests pass
+- **Observed:** nightly run 812 green; thumbnail tests 14/14
+- **Fixed:** nightly deploy passes; thumbnail tests pass
 - **Missed:** none
 - **Open:** none
 - **Kept:** yes
@@ -53,7 +46,7 @@ Notes are append only. A replaced fix stays in the note, so the next reader sees
 
 ## Does it help?
 
-A first paired benchmark ran six recurring problems from a real OpenClaw installation through four models, with and without the memory, graded blind against the fix that finally worked:
+A first paired benchmark ran six recurring problems from a real installation of seven agents through four models, with and without the memory, graded blind against the fix that finally worked:
 
 | | Without memory | With memory |
 | --- | --- | --- |
@@ -66,22 +59,18 @@ A second round with two large models from another vendor gave 8 of 12 without th
 
 ## Install
 
-OpenClaw is the primary target:
+The skill is a standard Agent Skill: a folder with a `SKILL.md`. Put it in your agent's skills folder under the skill's name.
 
-```bash
-openclaw skills install @ricardodpalmeida/self-improvement-memory            # this workspace
-openclaw skills install @ricardodpalmeida/self-improvement-memory --global   # all agents
-```
+| Agent | Install |
+| --- | --- |
+| Claude Code | `git clone https://github.com/Ricardodpalmeida/self-improvement-memory ~/.claude/skills/self-improvement-memory` |
+| Codex | clone into `~/.codex/skills/self-improvement-memory` |
+| GitHub Copilot | clone into `~/.copilot/skills/self-improvement-memory` |
+| OpenClaw | `openclaw skills install @ricardodpalmeida/self-improvement-memory --global` (from [ClawHub](https://clawhub.ai/ricardodpalmeida/skills/self-improvement-memory)) |
 
-On OpenClaw the memory lives in `~/.openclaw/sim/`, shared by every agent on the machine. Name another folder in your agents' instructions to move it.
+For an agent without skill support, clone the folder anywhere and add one line to its instruction file (`AGENTS.md`, `CLAUDE.md` or similar): *before changing this setup and after validating a change, follow `<path>/SKILL.md`*.
 
-The folder is a standard Agent Skill, so other agents that read `SKILL.md` can use it too. Clone it into the agent's skills folder under the skill's name, for example:
-
-```bash
-git clone https://github.com/Ricardodpalmeida/self-improvement-memory ~/.claude/skills/self-improvement-memory
-```
-
-Use `~/.codex/skills/self-improvement-memory` for Codex or `~/.copilot/skills/self-improvement-memory` for GitHub Copilot. Outside OpenClaw the memory defaults to `.sim/` at the project root.
+By default the memory lives in `.sim/` at the root of the project being maintained. When several agents on one machine maintain the same setup, they share one folder, for example `~/.openclaw/sim/` on OpenClaw. Name another folder in your agents' instructions to move it.
 
 ## What is inside
 

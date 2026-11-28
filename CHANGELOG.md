@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Works with any agent: the memory defaults to `.sim/` at the root of the project being maintained, and agents that share one machine share one folder in that setup's home (for example `~/.openclaw/sim/` on OpenClaw, as before).
+- The description and triggers name CI, deploy and prompt changes next to bots and scheduled runs.
+- README: install for Claude Code, Codex, GitHub Copilot and OpenClaw side by side, plus a one-line route for agents without skill support; a generic example replaces the platform-specific one.
+- Memory workflow, templates and `scripts/check_sim.py` unchanged; notes written with 1.0.x and 1.1.x stay valid.
+
 ## 1.1.0
 
 - Each attempt now sorts its predicted checks into **Fixed**, **Missed** and **Open**, and records passed/total when a test ran. **Who** also names the machine or project. Notes written before 1.1.0 stay valid.

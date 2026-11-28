@@ -1,6 +1,6 @@
 ---
 name: self-improvement-memory
-description: "Self-Improvement Memory (SIM) for agents: records fixes for recurring problems, what was tried, why, what it was expected to fix and what actually happened. Use when diagnosing a problem that came back (a silent bot, a failing cron, release or pipeline run, an error seen before) and before or after changing or removing an agent's config, instructions, skills, schedules or tooling. Based on the paper Self-Improvement Memory Enables Continual Recursive Self-Improvement (Yu et al., 2026)."
+description: "Self-Improvement Memory (SIM) for AI agents and the people who maintain them: records fixes for recurring problems, what was tried, why, what it was expected to fix and what actually happened. Use when diagnosing a problem that came back (a silent bot, a failing cron, CI, release, deploy or pipeline run, an error seen before) and before or after changing or removing an agent's config, instructions, prompts, skills, schedules or tooling. Works with any agent that reads Agent Skills. Based on the paper Self-Improvement Memory Enables Continual Recursive Self-Improvement (Yu et al., 2026)."
 license: MIT-0
 metadata:
   {
@@ -14,9 +14,9 @@ metadata:
 
 # Self-Improvement Memory (SIM)
 
-The harness is everything around the model: config, bootstrap files such as AGENTS.md, skills, schedules, plugins and the scripts an agent runs. When it breaks, the fix usually lands in the harness, and the reasoning behind it is forgotten by the next session. This memory keeps, for each recurring problem, every change tried, why, what it was expected to fix and what actually happened. Keep the evidence, not only the diagnosis.
+The harness is everything around the model: config, instruction files such as AGENTS.md or CLAUDE.md, prompts, skills, schedules, plugins, tool servers and the scripts an agent runs. When it breaks, the fix usually lands in the harness, and the reasoning behind it is forgotten by the next session. This memory keeps, for each recurring problem, every change tried, why, what it was expected to fix and what actually happened. Keep the evidence, not only the diagnosis.
 
-Typical triggers: a bot or agent goes silent again, a cron, release or publication run fails again, an error that was seen before, a question about what was already tried, or a plan to remove or revert a rule, setting or instruction.
+Typical triggers: a bot or agent goes silent again, a cron, CI, release or deploy run fails again, an error that was seen before, a question about what was already tried, or a plan to remove or revert a rule, setting or instruction.
 
 ## Research basis
 
@@ -24,7 +24,7 @@ Based on [*Self-Improvement Memory Enables Continual Recursive Self-Improvement*
 
 ## Where the memory lives
 
-Use the folder the user or the agent's instructions name. Otherwise use `~/.openclaw/sim/` on OpenClaw, shared by every agent on the machine, and `.sim/` at the project root in other agents. Create the folder and its `index.md` on first use, from `references/templates.md`.
+Use the folder the user or the agent's instructions name. Otherwise use `.sim/` at the root of the project or workspace being maintained. When several agents on one machine maintain the same setup, they share one folder in that setup's home, for example `~/.openclaw/sim/` on OpenClaw. Create the folder and its `index.md` on first use, from `references/templates.md`.
 
 - `index.md`: one line per note with its status, what it covers, its open predictions and the date of its last attempt.
 - `P-NNN-<slug>.md`: one note per recurring problem.
