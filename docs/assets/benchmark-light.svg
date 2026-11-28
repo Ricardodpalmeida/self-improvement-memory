@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 788" role="img" aria-labelledby="title desc">
+<title id="title">First round: 17 of 24 without memory; 22 of 24 with memory</title>
+<desc id="desc">Paired bars for 6 cases. Successes out of 4 per case. Source: BENCHMARK.md. Zero values and ties are retained.</desc>
+<rect width="560" height="788" rx="16" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#18191B">
+<text x="24" y="38" font-size="28" font-weight="700">First round</text>
+<text x="24" y="67" fill="#626A72" font-size="18">4 models · successes out of 4 per case</text>
+<rect x="24" y="87" width="24" height="12" rx="4" fill="#778592"/><text x="57" y="100" font-size="18">Without memory</text>
+<rect x="290" y="87" width="24" height="12" rx="4" fill="#1F5AA6"/><text x="323" y="100" font-size="18">With memory</text>
+<text x="24" y="135" font-size="22" font-weight="600">Skill agents never used</text>
+<rect x="24" y="148" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<circle cx="24" cy="156.5" r="3.5" fill="#778592"/>
+<text x="480" y="164" font-size="22" fill="#18191B">0/4</text>
+<rect x="24" y="177" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="177" width="440" height="17" rx="5" fill="#1F5AA6"/>
+<text x="480" y="193" font-size="22" fill="#18191B">4/4</text>
+<text x="24" y="238" font-size="22" font-weight="600">Merge broke after an upgrade</text>
+<rect x="24" y="251" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="251" width="330" height="17" rx="5" fill="#778592"/>
+<text x="480" y="267" font-size="22" fill="#18191B">3/4</text>
+<rect x="24" y="280" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="280" width="440" height="17" rx="5" fill="#1F5AA6"/>
+<text x="480" y="296" font-size="22" fill="#18191B">4/4</text>
+<text x="24" y="341" font-size="22" font-weight="600">Computer-use handoff</text>
+<rect x="24" y="354" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="354" width="220" height="17" rx="5" fill="#778592"/>
+<text x="480" y="370" font-size="22" fill="#18191B">2/4</text>
+<rect x="24" y="383" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="383" width="220" height="17" rx="5" fill="#1F5AA6"/>
+<text x="480" y="399" font-size="22" fill="#18191B">2/4</text>
+<text x="24" y="444" font-size="22" font-weight="600">Silent bot</text>
+<rect x="24" y="457" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="457" width="440" height="17" rx="5" fill="#778592"/>
+<text x="480" y="473" font-size="22" fill="#18191B">4/4</text>
+<rect x="24" y="486" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="486" width="440" height="17" rx="5" fill="#1F5AA6"/>
+<text x="480" y="502" font-size="22" fill="#18191B">4/4</text>
+<text x="24" y="547" font-size="22" font-weight="600">Keyboard symbols after a reboot</text>
+<rect x="24" y="560" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="560" width="440" height="17" rx="5" fill="#778592"/>
+<text x="480" y="576" font-size="22" fill="#18191B">4/4</text>
+<rect x="24" y="589" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="589" width="440" height="17" rx="5" fill="#1F5AA6"/>
+<text x="480" y="605" font-size="22" fill="#18191B">4/4</text>
+<text x="24" y="650" font-size="22" font-weight="600">Leaked agent sessions</text>
+<rect x="24" y="663" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="663" width="440" height="17" rx="5" fill="#778592"/>
+<text x="480" y="679" font-size="22" fill="#18191B">4/4</text>
+<rect x="24" y="692" width="440" height="17" rx="5" fill="#ECF0F3"/>
+<rect x="24" y="692" width="440" height="17" rx="5" fill="#1F5AA6"/>
+<text x="480" y="708" font-size="22" fill="#18191B">4/4</text>
+<text x="24" y="763" font-size="20" font-weight="700">Total: 17/24 without · 22/24 with</text></g></svg>
