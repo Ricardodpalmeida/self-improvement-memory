@@ -2,6 +2,7 @@
 name: self-improvement-memory
 description: "Self-Improvement Memory (SIM) for AI agents and the people who maintain them: records fixes for recurring problems, what was tried, why, what it was expected to fix and what actually happened. Use when diagnosing a problem that came back (a silent bot, a failing cron, CI, release, deploy or pipeline run, an error seen before) and before or after changing or removing an agent's config, instructions, prompts, skills, schedules or tooling. Works with any agent that reads Agent Skills. Based on the paper Self-Improvement Memory Enables Continual Recursive Self-Improvement (Yu et al., 2026)."
 license: MIT-0
+allowed-tools: Read Grep Glob
 metadata:
   {
     "openclaw":
@@ -56,3 +57,4 @@ To check the folder, run `python3 scripts/check_sim.py <memory folder>` from thi
 - Link evidence (backups, reports, commits); do not copy logs or other files' contents.
 - Never write secrets, tokens or personal data.
 - Read on demand with search; do not load the whole memory into context.
+- Scope: this skill reads the memory folder and appends to the Markdown notes and the index in it, and its script only reads that folder. The harness change it records is made by your normal workflow, under your normal permissions; beyond search and that script, the skill itself runs no commands, edits no code or config and uses no network.

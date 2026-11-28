@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Declare the tool scope in `SKILL.md` (`allowed-tools: Read Grep Glob`) and state what the skill touches: it reads the memory folder and appends to its notes and index, and its script only reads. Answers the ClawHub audit finding on undeclared tool scope.
+- No change to the workflow, the templates or the script.
+
 ## 1.2.0
 
 - Works with any agent: the memory defaults to `.sim/` at the root of the project being maintained, and agents that share one machine share one folder in that setup's home (for example `~/.openclaw/sim/` on OpenClaw, as before).
