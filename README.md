@@ -32,11 +32,11 @@ This skill applies that record to everyday agent maintenance and stores it the s
 
 ## How it works
 
-1. **Before a change** the agent reads `index.md` and searches the notes for the symptom. If a note fits, it reads the attempts and checks which agent, model and version they ran on before reusing one.
-2. **Before the test** it appends the attempt with what it changes, why and what it predicts.
-3. **After validation** it fills in what was fixed, what was missed and the evidence, and updates the note's line in the index in the same change.
+1. **Before a change** the agent reads `index.md` and searches the notes for the symptom. If a note fits, it reads the attempts as evidence, not orders, and weighs each by how close its agent, model and version are. A direction that already failed is retried only with new evidence. Before removing a rule, it reads why the rule was added.
+2. **Before the test** it appends the attempt with what it changes, why and what it predicts, written as checks that can pass or fail.
+3. **After validation** it sorts each check into fixed, missed or still open, with evidence from outside the change (a test, a real run, a log or a person, never the agent's own word), and updates the note's line in the index in the same change.
 
-Notes are append only. A replaced fix stays in the note, so the next reader sees what was tried and why it went.
+Notes are append only. A replaced fix stays in the note, so the next reader sees what was tried and why it went. `scripts/check_sim.py` checks, read-only, that the index and the notes agree and lists the predictions still open.
 
 ```markdown
 ## Attempt 2026-11-20 dead-letter the two stuck rows
@@ -44,9 +44,25 @@ Notes are append only. A replaced fix stays in the note, so the next reader sees
 - **What:** marked the two stuck inbound rows as dead-lettered, with the Gateway stopped
 - **Why:** no native command handles items that are not yet dead
 - **Predicted:** both bots answer the next direct message
-- **Observed:** fixed; both answered within the hour, no conflict lines
+- **Observed:** both bots answered within the hour; journal shows no conflict lines (2/2)
+- **Fixed:** both bots answer; no conflict lines
+- **Missed:** none
+- **Open:** none
 - **Kept:** yes
 ```
+
+## Does it help?
+
+A first paired benchmark ran six recurring problems from a real OpenClaw installation through four models, with and without the memory, graded blind against the fix that finally worked:
+
+| | Without memory | With memory |
+| --- | --- | --- |
+| Reached the working fix, no known trap | 17 of 24 | 22 of 24 |
+| Gave a concrete verification step | 20 of 24 | 24 of 24 |
+
+The gain is largest where the cause was recorded only in the memory, and for the smallest model. Where an earlier report already held the fix, both conditions found it.
+
+A second round with two large models from another vendor gave 8 of 12 without the memory and 10 of 12 with it. Again, all of the gain came from the case whose cause was recorded only in the memory. Method, per-case results and limits are in [BENCHMARK.md](BENCHMARK.md).
 
 ## Install
 
@@ -70,8 +86,11 @@ Use `~/.codex/skills/self-improvement-memory` for Codex or `~/.copilot/skills/se
 ## What is inside
 
 ```
-SKILL.md       when to use the memory, the before and after steps, note and index templates
-CHANGELOG.md   release notes
+SKILL.md                   when to use the memory and the before and after steps
+references/templates.md    note and index templates, read only when a note is created
+scripts/check_sim.py       read-only check that the index and the notes agree
+BENCHMARK.md               method and results of the first benchmark
+CHANGELOG.md               release notes
 ```
 
 The memory holds descriptions of changes and links to evidence, never logs, secrets or personal data.

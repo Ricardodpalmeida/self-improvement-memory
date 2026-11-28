@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0
+
+- Each attempt now sorts its predicted checks into **Fixed**, **Missed** and **Open**, and records passed/total when a test ran. **Who** also names the machine or project. Notes written before 1.1.0 stay valid.
+- **Observed** must come from a check outside the change: a test, a real run, a log or a person. An agent saying that its own change works does not count.
+- Weigh past attempts by how close their agent, model and version are to yours, and re-check an old fix after an upgrade, a model change or a move.
+- Retry a direction that already failed only with new evidence, and name it.
+- **Why** records how the component actually behaves, not only what changed, so the note also helps when the next problem shows a different symptom.
+- Before removing or reverting a rule, read the **Why** of the attempt that added it.
+- The index gets an **Open predictions** column, so open checks on a component are seen when someone works on it.
+- New `scripts/check_sim.py`: a read-only check that the index and the notes agree and that lists pending or open attempts. Standard library only.
+- Note and index templates moved to `references/templates.md`, read only when a note is created; `SKILL.md` stays short.
+- First benchmark, in two rounds with models from two vendors: see [BENCHMARK.md](BENCHMARK.md).
+
 ## 1.0.1
 
 - Add ClawHub discovery topics: agent-memory, self-improvement, harness-engineering and agent-skills; classify the skill under agents, knowledge and operations.
