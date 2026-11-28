@@ -11,6 +11,8 @@
   <img alt="Plain Markdown, no database" src="https://img.shields.io/badge/storage-plain%20Markdown-6B7280?style=flat-square">
 </p>
 
+[Explore the project page](https://ricardodpalmeida.github.io/self-improvement-memory/)
+
 Agents and the people who maintain them fix the same problems more than once. The fix lands in a config file, a prompt or a skill, and the reason behind it is gone by the next session. **Self-Improvement Memory (SIM)** is an Agent Skill that keeps that reason. Each recurring problem gets one Markdown note with every attempt: what changed, why, what it was expected to fix, written before the test, and what actually happened. An index lists every note, so the next session reads one file, searches with `grep` and skips the directions that already failed.
 
 It works with any agent that reads Agent Skills, and with any setup an agent maintains: a coding project, a CI pipeline, a bot or a self-hosted multi-agent platform. The memory is plain Markdown in a folder, so it needs no database, no server and no vendor.
@@ -53,9 +55,19 @@ A first paired benchmark ran six recurring problems from a real installation of 
 | Reached the working fix, no known trap | 17 of 24 | 22 of 24 |
 | Gave a concrete verification step | 20 of 24 | 24 of 24 |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-dark.svg">
+  <img width="560" alt="Round 1: 17 of 24 successful diagnoses without memory, 22 of 24 with memory. Paired results for all six cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-light.svg">
+</picture>
+
 The gain is largest where the cause was recorded only in the memory, and for the smallest model. Where an earlier report already held the fix, both conditions found it.
 
 A second round with two large models from another vendor gave 8 of 12 without the memory and 10 of 12 with it. Again, all of the gain came from the case whose cause was recorded only in the memory. Method, per-case results and limits are in [BENCHMARK.md](BENCHMARK.md).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-round2-dark.svg">
+  <img width="480" alt="Round 2: 8 of 12 successful diagnoses without memory, 10 of 12 with memory. Paired results for all six cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-round2-light.svg">
+</picture>
 
 ## Install
 
