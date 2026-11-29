@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- `allowed-tools` now lists every tool the workflow uses: `Read Grep Glob` to search the memory, `Edit Write` to add notes, attempts and index lines, and `Bash(python3:*)` for `scripts/check_sim.py`. 1.2.1 listed only the read tools, which the registry audit flagged as a mismatch.
+- No change to the workflow, the scope rule, the templates or the script.
+
 ## 1.2.1
 
 - Declare the tool scope in `SKILL.md` (`allowed-tools: Read Grep Glob`) and state what the skill touches: it reads the memory folder and appends to its notes and index, and its script only reads. Answers the ClawHub audit finding on undeclared tool scope.

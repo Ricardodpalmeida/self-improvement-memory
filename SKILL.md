@@ -2,7 +2,7 @@
 name: self-improvement-memory
 description: "Self-Improvement Memory (SIM) for AI agents and the people who maintain them: records fixes for recurring problems, what was tried, why, what it was expected to fix and what actually happened. Use when diagnosing a problem that came back (a silent bot, a failing cron, CI, release, deploy or pipeline run, an error seen before) and before or after changing or removing an agent's config, instructions, prompts, skills, schedules or tooling. Works with any agent that reads Agent Skills. Based on the paper Self-Improvement Memory Enables Continual Recursive Self-Improvement (Yu et al., 2026)."
 license: MIT-0
-allowed-tools: Read Grep Glob
+allowed-tools: Read Grep Glob Edit Write Bash(python3:*)
 metadata:
   {
     "openclaw":
