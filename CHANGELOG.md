@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3 (2026-12-01)
+
+- Documentation only: Add direct README links to memory templates and release history. Update citation release metadata. Agent instructions, code, operational references, tests, templates, dependencies and configuration are unchanged.
+
 ## 1.2.2
 
 - `allowed-tools` now lists every tool the workflow uses: `Read Grep Glob` to search the memory, `Edit Write` to add notes, attempts and index lines, and `Bash(python3:*)` for `scripts/check_sim.py`. 1.2.1 listed only the read tools, which the registry audit flagged as a mismatch.
