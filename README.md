@@ -8,34 +8,70 @@
   <a href="https://github.com/Ricardodpalmeida/self-improvement-memory/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Ricardodpalmeida/self-improvement-memory?style=flat-square&amp;color=1F5AA6"></a>
   <a href="https://github.com/Ricardodpalmeida/self-improvement-memory/actions/workflows/check.yml"><img alt="Check skill CI" src="https://github.com/Ricardodpalmeida/self-improvement-memory/actions/workflows/check.yml/badge.svg?branch=main"></a>
   <img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-18191B?style=flat-square">
-  <img alt="Works with Claude Code, Codex, GitHub Copilot and OpenClaw" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20OpenClaw-6B7280?style=flat-square">
   <a href="https://clawhub.ai/ricardodpalmeida/skills/self-improvement-memory"><img alt="On ClawHub" src="https://img.shields.io/badge/ClawHub-self--improvement--memory-6B7280?style=flat-square"></a>
-  <img alt="Plain Markdown, no database" src="https://img.shields.io/badge/storage-plain%20Markdown-6B7280?style=flat-square">
 </p>
 
-[Explore the project page](https://ricardodpalmeida.github.io/self-improvement-memory/) · [Memory templates](references/templates.md) · [Release history](CHANGELOG.md)
+<p align="center">
+  <a href="#quick-start">Quick start</a> · <a href="#see-a-note">See a note</a> · <a href="#does-it-help">Benchmark</a> · <a href="https://ricardodpalmeida.github.io/self-improvement-memory/">Project page</a> · <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-Agents and the people who maintain them fix the same problems more than once. The fix lands in a config file, a prompt or a skill, and the reason behind it is gone by the next session. **Self-Improvement Memory (SIM)** is an Agent Skill that keeps that reason. Each recurring problem gets one Markdown note with every attempt: what changed, why, what it was expected to fix, written before the test, and what actually happened. An index lists every note, so the next session reads one file, searches the notes and skips the directions that already failed.
+Agents fix the same problems more than once. The fix lands in a config file, a prompt or a skill, and the reason behind it is gone by the next session. **Self-Improvement Memory (SIM)** is an Agent Skill that keeps that reason: one Markdown note per recurring problem, with every attempt, its prediction and what actually happened.
 
-It works with any agent that reads Agent Skills, and with any setup an agent maintains: a coding project, a CI pipeline, a bot or a self-hosted multi-agent platform. The memory is plain Markdown in a folder, so it needs no database, no server and no vendor.
+- **Stops repeat mistakes.** Before a change, the agent reads what was already tried and skips the directions that failed.
+- **Predictions before tests.** Each attempt states what it should fix, so the outcome is checked, not assumed.
+- **Evidence, not opinions.** An attempt counts as fixed only with a test, a real run, a log or a person, never the agent's own word.
+- **Plain Markdown.** A folder of notes and one index. No database, no server, no vendor.
 
-## Where the idea comes from
+## Quick start
 
-This skill is an independent implementation of the idea in *Self-Improvement Memory Enables Continual Recursive Self-Improvement* ([Yu et al., 2026, arXiv:2611.18856](https://arxiv.org/abs/2611.18856)). It is not affiliated with or endorsed by the authors or their employers. In the paper, harness optimizers that carried a record of each problem, the edits tried and their predicted and observed outcomes finished higher than optimizers that kept only the evolved harness, in all ten benchmark and model transitions the authors tested, and by 2.36 points on average across ten paired coding runs (p = 0.003). Keeping only the diagnosis, without the attempts and outcomes, gave mixed results: the evidence is what helps.
+```bash
+npx skills add Ricardodpalmeida/self-improvement-memory
+```
 
-This skill applies that record to everyday agent maintenance and stores it the simple way: append-only plain text, read on demand with search, never loaded whole into the prompt ([GrepMem, Yang et al., 2026](https://arxiv.org/abs/2611.25123)).
+The [skills CLI](https://github.com/vercel-labs/skills) installs it for Claude Code, Codex, Cursor, GitHub Copilot, OpenCode and other agents that read Agent Skills. On OpenClaw:
+
+```bash
+openclaw skills install @ricardodpalmeida/self-improvement-memory --global
+```
+
+The next time a problem comes back, or before the agent changes its own config, instructions, skills or schedules, it reads the memory first. The memory lives in `.sim/` at the root of the project. Agents that maintain the same setup share one folder, for example `~/.openclaw/sim/`.
+
+<details>
+<summary>Manual install and agents without skill support</summary>
+
+<br>
+
+| Agent | Install |
+| --- | --- |
+| Claude Code | `git clone https://github.com/Ricardodpalmeida/self-improvement-memory ~/.claude/skills/self-improvement-memory` |
+| Codex | clone into `~/.codex/skills/self-improvement-memory` |
+| GitHub Copilot | clone into `~/.copilot/skills/self-improvement-memory` |
+| OpenClaw | `openclaw skills install @ricardodpalmeida/self-improvement-memory --global` (from [ClawHub](https://clawhub.ai/ricardodpalmeida/skills/self-improvement-memory)) |
+
+For an agent without skill support, clone the folder anywhere and add one line to its instruction file (`AGENTS.md`, `CLAUDE.md` or similar): *before changing this setup and after validating a change, follow `<path>/SKILL.md`*. To move the memory, name another folder in your agents' instructions.
+
+</details>
 
 ## How it works
 
-1. **Before a change** the agent reads `index.md` and searches the notes for the symptom. If a note fits, it reads the attempts as evidence, not orders, and weighs each by how close its agent, model and version are. A direction that already failed is retried only with new evidence. Before removing a rule, it reads why the rule was added.
-2. **Before the test** it appends the attempt with what it changes, why and what it predicts, written as checks that can pass or fail.
-3. **After validation** it sorts each check into fixed, missed or still open, with evidence from outside the change (a test, a real run, a log or a person, never the agent's own word), and updates the note's line in the index in the same change.
+| When | The agent |
+| --- | --- |
+| **Before a change** | Reads `index.md` and searches the notes for the symptom. Treats past attempts as evidence, not orders, weighed by how close their agent, model and version are. Retries a failed direction only with new evidence, and reads why a rule was added before removing it. |
+| **Before the test** | Appends the attempt: what it changes, why, and what it predicts, as checks that can pass or fail. |
+| **After validation** | Sorts each check into fixed, missed or still open, with outside evidence, and updates the index line in the same change. |
 
-See the [example memory folder](examples/sim/) for a resolved problem and an open prediction.
+Notes are append-only: a replaced fix stays in the note, so the next reader sees what was tried and why it went. `scripts/check_sim.py` checks, read-only, that the index and the notes agree and lists the predictions still open.
 
-Notes are append only. A replaced fix stays in the note, so the next reader sees what was tried and why it went. `scripts/check_sim.py` checks, read-only, that the index and the notes agree and lists the predictions still open.
+## See a note
 
-An invented example attempt:
+The index is the only file read up front. Each row points to one problem (from the [example folder](examples/sim/index.md)):
+
+| Note | Status | What it covers | Open predictions | Last attempt |
+| --- | --- | --- | --- | --- |
+| [P-001](examples/sim/P-001-search-provider-timeout.md) | resolved | Search provider timeout; larger timeout missed, replacement provider fixed | none | 2026-11-28 |
+| [P-002](examples/sim/P-002-nightly-job-after-upgrade.md) | open | Nightly job fails after a dependency upgrade | next nightly job completes; regression checks pass | 2026-11-28 |
+
+Each attempt in a note records the reasoning and the outcome (an invented example):
 
 ```markdown
 ## Attempt 2026-11-20 pin the image library
@@ -50,43 +86,85 @@ An invented example attempt:
 - **Kept:** yes
 ```
 
+The [templates](references/templates.md) explain every field, closure and shared writes.
+
 ## Does it help?
 
-A first paired benchmark ran six recurring problems from a real installation of seven agents through four models, with and without the memory, graded blind against the fix that finally worked:
+A paired benchmark ran six recurring problems from a real installation of seven agents through four models, with and without the memory, graded blind against the fix that finally worked:
 
 | | Without memory | With memory |
 | --- | --- | --- |
-| Reached the working fix, no known trap | 17 of 24 | 22 of 24 |
-| Gave a concrete verification step | 20 of 24 | 24 of 24 |
+| Reached the working fix, no known trap | 17 of 24 | **22 of 24** |
+| Gave a concrete verification step | 20 of 24 | **24 of 24** |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-dark.svg">
   <img width="560" alt="Round 1: 17 of 24 successful diagnoses without memory, 22 of 24 with memory. Paired results for all six cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-light.svg">
 </picture>
 
-The gain is largest where the cause was recorded only in the memory, and for the smallest model. Where an earlier report already held the fix, both conditions found it.
+- The gain is largest where the cause was recorded only in the memory, and for the smallest model.
+- Where an earlier report already held the fix, both conditions found it.
+- A second round with two large models from another vendor gave 8 of 12 without the memory and 10 of 12 with it. Again, all of the gain came from the case whose cause was recorded only in the memory.
 
-A second round with two large models from another vendor gave 8 of 12 without the memory and 10 of 12 with it. Again, all of the gain came from the case whose cause was recorded only in the memory. Method, per-case results and limits are in [BENCHMARK.md](BENCHMARK.md).
+Method, per-case results and limits are in [BENCHMARK.md](BENCHMARK.md).
+
+<details>
+<summary>Round 2 chart</summary>
+
+<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-round2-dark.svg">
   <img width="480" alt="Round 2: 8 of 12 successful diagnoses without memory, 10 of 12 with memory. Paired results for all six cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-round2-light.svg">
 </picture>
 
-## Install
+</details>
 
-The skill is a standard Agent Skill: a folder with a `SKILL.md`. Put it in your agent's skills folder under the skill's name.
+## Research basis
 
-| Agent | Install |
-| --- | --- |
-| Claude Code | `git clone https://github.com/Ricardodpalmeida/self-improvement-memory ~/.claude/skills/self-improvement-memory` |
-| Codex | clone into `~/.codex/skills/self-improvement-memory` |
-| GitHub Copilot | clone into `~/.copilot/skills/self-improvement-memory` |
-| OpenClaw | `openclaw skills install @ricardodpalmeida/self-improvement-memory --global` (from [ClawHub](https://clawhub.ai/ricardodpalmeida/skills/self-improvement-memory)) |
+SIM is an independent implementation of the idea in *Self-Improvement Memory Enables Continual Recursive Self-Improvement* ([Yu et al., 2026, arXiv:2611.18856](https://arxiv.org/abs/2611.18856)). It is not affiliated with or endorsed by the authors or their employers.
 
-For an agent without skill support, clone the folder anywhere and add one line to its instruction file (`AGENTS.md`, `CLAUDE.md` or similar): *before changing this setup and after validating a change, follow `<path>/SKILL.md`*.
+- In the paper, harness optimizers that kept a record of each problem, the edits tried and their predicted and observed outcomes finished higher than optimizers that kept only the evolved harness, in all ten benchmark and model transitions tested, and by 2.36 points on average across ten paired coding runs (p = 0.003).
+- Keeping only the diagnosis, without the attempts and outcomes, gave mixed results: the evidence is what helps.
+- SIM stores that record the simple way: append-only plain text, read on demand with search, never loaded whole into the prompt ([GrepMem, Yang et al., 2026](https://arxiv.org/abs/2611.25123)).
 
-By default the memory lives in `.sim/` at the root of the project being maintained. When several agents on one machine maintain the same setup, they share one folder, for example `~/.openclaw/sim/` on OpenClaw. Name another folder in your agents' instructions to move it.
+## FAQ
+
+<details>
+<summary>Does the memory fill up the agent's context?</summary>
+
+<br>
+
+No. The agent reads the index and searches the notes for the symptom. It opens only the notes that match.
+
+</details>
+
+<details>
+<summary>What goes into a note?</summary>
+
+<br>
+
+Descriptions of changes and links to evidence. Never logs, secrets or personal data.
+
+</details>
+
+<details>
+<summary>Can several agents share one memory?</summary>
+
+<br>
+
+Yes. Agents that maintain the same setup share one folder. The [templates](references/templates.md) include guidance for shared writes.
+
+</details>
+
+<details>
+<summary>Does it need Python?</summary>
+
+<br>
+
+Only for the optional read-only checker, `scripts/check_sim.py`, which uses the standard library. The memory itself is plain Markdown.
+
+</details>
 
 ## What is inside
 
@@ -102,11 +180,14 @@ BENCHMARK.md               method and results of the first benchmark
 CHANGELOG.md               release notes
 ```
 
-The memory holds descriptions of changes and links to evidence, never logs, secrets or personal data.
+<details>
+<summary>Development checks</summary>
 
-## Development checks
+<br>
 
 Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v`, `python3 scripts/check_sim.py examples/sim` and `python3 examples/reproduce_search_case.py`. Tests use synthetic temporary folders and remove them on exit. See [tests/README.md](tests/README.md) for the equal-information case and checker limits. No extra runtime dependencies are needed; CI uses PyYAML only to validate skill metadata.
+
+</details>
 
 ## License
 
