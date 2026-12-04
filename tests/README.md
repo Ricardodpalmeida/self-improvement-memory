@@ -20,8 +20,8 @@ For a later held-out model comparison, send the same task and one arm to isolate
 
 ## Checker boundaries
 
-The checker accepts legacy absent auxiliary fields; new notes should follow the template. An absent, empty, `pending`, `none`, `no` or `-` observation cannot support resolution. Explicit `Open: none (reason/evidence)` closes a check structurally, even on a replaced attempt; the maintainer must assess that disposition.
+The checker accepts legacy absent auxiliary fields; new notes should follow the template. An absent, empty, `pending`, `none`, `no` or `-` observation cannot support resolution. Explicit `Open: none (reason/evidence)` closes a check structurally, even on a replaced attempt; a final `.`, `!` or `?` is allowed. The maintainer must assess that disposition.
 
-Index parity checks whether any open check or pending observation exists across all attempts. It permits paraphrases and cannot verify that a summary covers every risk. The small frontmatter reader supports the existing simple key/value note convention, not full YAML. It cannot verify evidence truth, append-only histories or concurrent-writer safety. No lock service or database is introduced.
+Index parity checks whether any open check or pending observation exists across all attempts. It permits paraphrases and escaped literal pipes (`\|`) in free-text cells, rejects extra/missing unescaped delimiters, and cannot verify that a summary covers every risk. The small frontmatter reader supports the existing simple key/value note convention, not full YAML. It cannot verify evidence truth, append-only histories or concurrent-writer safety. No lock service or database is introduced.
 
 Keep this directory out of curated installed skill payloads. Runtime files are `SKILL.md`, `references/templates.md`, `scripts/check_sim.py` and `LICENSE`; this repository has no archive-building workflow.

@@ -18,7 +18,7 @@ NOTE_RE = re.compile(r"^P-\d{3,}-.+\.md$")
 ROW_RE = re.compile(r"^\|\s*\[(P-\d{3,})\]\(([^)]+)\)\s*\|(.*)\|\s*$")
 ATTEMPT_RE = re.compile(r"^## Attempt (\d{4}-\d{2}-\d{2})\b(.*)$", re.M)
 FIELD_RE = re.compile(r"^- \*\*([A-Za-z /]+):\*\*[ \t]*(.*)$", re.M)
-CLOSED_RE = re.compile(r"(?:none|no|-)(?:\s+\([^\n]+\))?", re.I)
+CLOSED_RE = re.compile(r"(?:none|no|-)(?:\s+\([^\n]+\))?[.!?]?", re.I)
 
 
 def frontmatter(text):
@@ -83,7 +83,8 @@ def main(argv):
     for line_number, line in enumerate(index_text.splitlines(), 1):
         match = ROW_RE.match(line)
         if match:
-            cells = [c.strip() for c in match.group(3).split("|")]
+            # A Markdown-escaped literal pipe belongs to its free-text cell.
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", match.group(3))]
             note_id = match.group(1)
             if note_id in rows:
                 problems.append(f"{note_id}: duplicate index row at line {line_number}")

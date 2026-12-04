@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Preserve escaped literal pipes in index free-text cells and accept terminal `.`, `!` or `?` on explicit closure markers without accepting arbitrary prose or missing observations.
 - Harden the read-only checker for duplicate rows/IDs, filename/status mismatches, exact frontmatter boundaries and unreadable or invalid UTF-8 data. Compare index open/pending presence without requiring identical wording.
 - Keep missing, empty or pending observations unresolved, including superseded attempts. Accept explicit closed dispositions and preserve older notes with omitted auxiliary fields.
 - Add shared-write coordination guidance, tool-agnostic search and clearer checker limits.

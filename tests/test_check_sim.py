@@ -113,7 +113,11 @@ class CheckerTests(unittest.TestCase):
                 self.run_check(1, "resolved, but an attempt is still pending or open")
 
     def test_superseded_open_risk_remains_open(self):
-        self.change(self.note, "- **Open:** none", "- **Open:** confirm real scheduled run")
+        self.note.write_text(self.note.read_text().replace(
+            "- **Open:** none", "- **Open:** confirm real scheduled run", 1), encoding="utf-8")
+        fields = [fields for _, _, fields in checker.attempts(self.note.read_text())]
+        self.assertIn("replaced by", fields[0]["Kept"])
+        self.assertEqual(fields[1]["Open"], "none")
         self.run_check(1, "resolved, but an attempt is still pending or open")
 
     def test_explicit_closed_disposition(self):
@@ -178,6 +182,48 @@ class CheckerTests(unittest.TestCase):
     def test_malformed_row(self):
         self.change(self.index, "| none | 2026-11-28 |", "| 2026-11-28 |")
         self.run_check(1, "expected 4 index cells")
+
+    def test_punctuated_closed_dispositions(self):
+        original = self.note.read_text()
+        original_index = self.index.read_text()
+        for marker in ("none", "no", "-", "none (explicit fixture evidence linked above)"):
+            for punctuation in (".", "!", "?"):
+                with self.subTest(marker=marker, punctuation=punctuation):
+                    self.note.write_text(original, encoding="utf-8")
+                    self.change(self.note, "- **Open:** none", "- **Open:** " + marker + punctuation)
+                    self.index.write_text(original_index.replace("| none |", "| none" + punctuation + " |"),
+                                          encoding="utf-8")
+                    self.run_check()
+
+    def test_closure_markers_do_not_accept_arbitrary_prose(self):
+        original = self.note.read_text()
+        for value in ("none yet.", "none (check evidence). still waiting", "no evidence available!", "pending."):
+            with self.subTest(value=value):
+                self.note.write_text(original, encoding="utf-8")
+                self.change(self.note, "- **Open:** none", "- **Open:** " + value)
+                self.run_check(1, "resolved, but an attempt is still pending or open")
+
+    def test_punctuated_closure_never_substitutes_for_observed(self):
+        original = self.note.read_text()
+        observed = next(line for line in original.splitlines(True) if line.startswith("- **Observed:**"))
+        for observation in ("", "- **Observed:**\n", "- **Observed:** pending.\n",
+                            "- **Observed:** none.\n", "- **Observed:** no!\n", "- **Observed:** -?\n",
+                            "- **Observed:** none (explicit evidence).\n"):
+            with self.subTest(observation=observation):
+                self.note.write_text(original.replace(observed, observation, 1).replace(
+                    "- **Open:** none", "- **Open:** none (superseded by next attempt; evidence above).", 1),
+                    encoding="utf-8")
+                self.run_check(1, "resolved, but an attempt is still pending or open")
+
+    def test_extra_unescaped_pipe_is_malformed(self):
+        self.change(self.index, "| none |", "| none | extra |")
+        self.run_check(1, "expected 4 index cells")
+
+    def test_escaped_pipes_in_free_text_cells(self):
+        self.change(self.index, "Search provider timeout;", r"Search HTTP 502 \| 504;")
+        self.change(self.index, "next nightly job completes; regression checks pass",
+                    r"next job \| regression checks")
+        self.run_check()
 
 
 if __name__ == "__main__":
