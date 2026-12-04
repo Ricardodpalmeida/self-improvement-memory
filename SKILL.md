@@ -17,7 +17,7 @@ metadata:
 
 The harness surrounds the model: config, instruction files (AGENTS.md, CLAUDE.md), prompts, skills, schedules, plugins, tool servers and scripts. For each recurring problem, this memory keeps every change tried, why, its prediction and what happened. Keep evidence alongside the diagnosis.
 
-Typical triggers: recurring bot, cron, CI or deploy failures, questions about past attempts, or removing a rule, setting or instruction.
+Typical triggers: a bot or agent goes silent again, a cron, CI, release or deploy run fails again, an error seen before, a question about past attempts, or a plan to remove or revert a rule, setting or instruction.
 
 ## Research basis
 
