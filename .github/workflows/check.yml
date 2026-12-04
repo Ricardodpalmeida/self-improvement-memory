@@ -28,6 +28,8 @@ jobs:
           assert metadata['name'] == 'self-improvement-memory'
           print('Skill frontmatter is valid.')
           PYTHON
+      - name: Run checker regressions and write-read case
+        run: python3 -m unittest discover -s tests -v
       - name: Check the example memory
         run: python3 scripts/check_sim.py examples/sim
       - name: Reject a missing index entry
