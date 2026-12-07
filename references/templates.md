@@ -41,6 +41,8 @@ On collision, preserve both histories. Give distinct problems unused IDs and mat
 
 ## Index
 
+Keep every cell short: agents search the index and read the matching rows, so a long row costs context each time it matches. **What it covers** is one sentence; **Open predictions** is a short list of the open checks by number or phrase, for example `(2) next nightly run; (3) regression suite`. Details stay in the note.
+
 In **What it covers**, name the problem (its symptom and component) so a search for the symptom finds the row; the outcome may follow. Summarize every still-open check and pending observation across all attempts, including replaced ones. Use `none` only when none remain. Wording may differ from the note; the checker compares presence of open/pending work, not the meaning or completeness of a summary. Escape literal pipes in free-text cells as `\|`.
 
 ```markdown

@@ -56,7 +56,7 @@ For an agent without skill support, clone the folder anywhere and add one line t
 
 | When | The agent |
 | --- | --- |
-| **Before a change** | Reads `index.md` and searches the notes for the symptom. Treats past attempts as evidence, not orders, weighed by how close their agent, model and version are. Retries a failed direction only with new evidence, and reads why a rule was added before removing it. |
+| **Before a change** | Searches the notes and `index.md` for the symptom, error text and component, then reads only the matching notes and index rows. Treats past attempts as evidence, not orders, weighed by how close their agent, model and version are. Retries a failed direction only with new evidence, and reads why a rule was added before removing it. |
 | **Before the test** | Appends the attempt: what it changes, why, and what it predicts, as checks that can pass or fail. |
 | **After validation** | Sorts each check into fixed, missed or still open, with outside evidence, and updates the index line in the same change. |
 
@@ -64,7 +64,7 @@ Notes are append-only: a replaced fix stays in the note, so the next reader sees
 
 ## See a note
 
-The index is the only file read up front. Each row points to one problem (from the [example folder](examples/sim/index.md)):
+The index keeps one short row per problem; the agent searches it with the notes and reads only the rows that match. Each row points to one problem (from the [example folder](examples/sim/index.md)):
 
 | Note | Status | What it covers | Open predictions | Last attempt |
 | --- | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ SIM is an independent implementation of the idea in *Self-Improvement Memory Ena
 
 <br>
 
-No. The agent reads the index and searches the notes for the symptom. It opens only the notes that match.
+No. The agent searches the notes and the index for the symptom and opens only the notes and index rows that match. It reads the whole index only when the search finds nothing.
 
 </details>
 
