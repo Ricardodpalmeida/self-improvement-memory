@@ -90,35 +90,25 @@ The [templates](references/templates.md) explain every field, closure and shared
 
 ## Does it help?
 
-A paired benchmark ran six recurring problems from a real installation of seven agents through four models, with and without the memory, graded blind against the fix that finally worked:
+A paired benchmark of release 1.3.1 ran nine recurring problems from a real installation of seven agents through six models, with and without the memory, graded blind against the fix that finally worked:
 
 | | Without memory | With memory |
 | --- | --- | --- |
-| Reached the working fix, no known trap | 17 of 24 | **22 of 24** |
-| Gave a concrete verification step | 20 of 24 | **24 of 24** |
+| Reached the working fix, no known trap | 35 of 54 | **42 of 54** |
+| Gave a concrete verification step | 48 of 54 | **54 of 54** |
+| Named the stored past problem | 12 of 54 | **54 of 54** |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-dark.svg">
-  <img width="560" alt="Round 1: 17 of 24 successful diagnoses without memory, 22 of 24 with memory. Paired results for all six cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-131-dark.svg">
+  <img width="560" alt="Release 1.3.1: 35 of 54 successful diagnoses without memory, 42 of 54 with memory. Paired results for all nine cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-131-light.svg">
 </picture>
 
-- The gain is largest where the cause was recorded only in the memory, and for the smallest model.
+- The gain is largest where the cause was recorded only in the memory.
+- Agents found the right note from their own description of the symptom, and 30 of 36 runs with file tools searched before reading.
 - Where an earlier report already held the fix, both conditions found it.
-- A second round with two large models from another vendor gave 8 of 12 without the memory and 10 of 12 with it. Again, all of the gain came from the case whose cause was recorded only in the memory.
+- The memory does not stop every wrong turn: 5 answers with it fell into a known trap, against 3 without it.
 
-Method, per-case results and limits are in [BENCHMARK.md](BENCHMARK.md).
-
-<details>
-<summary>Round 2 chart</summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-round2-dark.svg">
-  <img width="480" alt="Round 2: 8 of 12 successful diagnoses without memory, 10 of 12 with memory. Paired results for all six cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-round2-light.svg">
-</picture>
-
-</details>
+Method, per-case results, limits and the earlier rounds of release 1.1.0 are in [BENCHMARK.md](BENCHMARK.md).
 
 ## Research basis
 
@@ -176,7 +166,7 @@ examples/                  invented notes and local HTTP evidence fixture
 tests/                     developer-only regressions and equal-information case
 docs/                      project page and historical benchmark assets
 CITATION.cff               citation metadata
-BENCHMARK.md               method and results of the first benchmark
+BENCHMARK.md               method and results of the benchmarks
 CHANGELOG.md               release notes
 ```
 
