@@ -69,8 +69,26 @@ class CheckerTests(unittest.TestCase):
         self.run_check(1, "invalid status")
 
     def test_exact_frontmatter_boundary(self):
-        self.change(self.note, "aliases: []\n---\n", "aliases: []\n---suffix\n")
+        self.change(self.note, "\n---\n\nThis", "\n---suffix\n\nThis")
         self.run_check(1, "frontmatter")
+
+    def test_note_without_search_aliases(self):
+        original = self.note.read_text()
+        aliases = next(line for line in original.splitlines(True) if line.startswith("aliases:"))
+        for replacement in ("aliases: []\n", "aliases: [ ]\n", "aliases:\n", "aliases: ~\n", ""):
+            with self.subTest(replacement=replacement):
+                self.note.write_text(original.replace(aliases, replacement, 1), encoding="utf-8")
+                output = self.run_check(1, "ALIASES P-001: no search aliases")
+                self.assertIn("index and notes agree", output)
+
+    def test_search_aliases_flow_or_block(self):
+        original = self.note.read_text()
+        aliases = next(line for line in original.splitlines(True) if line.startswith("aliases:"))
+        for replacement in ("aliases: [P-007]\n", 'aliases: ["HTTP 504: gateway timeout", search slow]\n',
+                            "aliases:\n  - request timed out\n  - P-007\n"):
+            with self.subTest(replacement=replacement):
+                self.note.write_text(original.replace(aliases, replacement, 1), encoding="utf-8")
+                self.assertNotIn("ALIASES", self.run_check())
 
     def test_boundary_at_eof_and_crlf(self):
         self.assertEqual(checker.frontmatter("---\nid: P-001\n---")["id"], "P-001")

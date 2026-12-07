@@ -60,7 +60,7 @@ For an agent without skill support, clone the folder anywhere and add one line t
 | **Before the test** | Appends the attempt: what it changes, why, and what it predicts, as checks that can pass or fail. |
 | **After validation** | Sorts each check into fixed, missed or still open, with outside evidence, and updates the index line in the same change. |
 
-Notes are append-only: a replaced fix stays in the note, so the next reader sees what was tried and why it went. `scripts/check_sim.py` checks, read-only, that the index and the notes agree and lists the predictions still open.
+Notes are append-only: a replaced fix stays in the note, so the next reader sees what was tried and why it went. `scripts/check_sim.py` checks, read-only, that the index and the notes agree and that every note has search aliases, and lists the predictions still open.
 
 ## See a note
 
@@ -171,7 +171,7 @@ Only for the optional read-only checker, `scripts/check_sim.py`, which uses the 
 ```
 SKILL.md                   when to use the memory and the before and after steps
 references/templates.md    templates, closure and shared-write guidance
-scripts/check_sim.py       read-only identity/index consistency check
+scripts/check_sim.py       read-only identity/index/aliases consistency check
 examples/                  invented notes and local HTTP evidence fixture
 tests/                     developer-only regressions and equal-information case
 docs/                      project page and historical benchmark assets

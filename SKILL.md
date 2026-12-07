@@ -39,8 +39,8 @@ For shared writes, use existing host serialization or exclusive creation where a
 3. Weigh each attempt by how close its setting is to yours. An attempt on the same agent, model and version counts most. After an upgrade, a model change or a move to another machine, re-check an old fix before reusing it.
 4. Retry a direction that already failed only when new evidence justifies it, and say what the new evidence is.
 5. Before removing or reverting a rule, setting or instruction, search for it and read the **Why** of the attempt that added it. Keep what still serves that reason, even if the way it is done has to change.
-6. If no note fits, create the next `P-NNN-<slug>.md` from the note template in `references/templates.md`.
-7. Append the new attempt with **What**, **Why** and **Predicted** filled in, and **Observed** set to `pending`. In **Why**, write how the component actually behaves, not only what you change: the next problem may show a different symptom. Write the prediction before testing, as checks that can pass or fail.
+6. If no note fits, create the next `P-NNN-<slug>.md` from the note template in `references/templates.md`. Fill `aliases` with the words a later reader would search for: the literal error text, the ids of the job, tool, script or file, and the symptom in plain words.
+7. Append the new attempt with **What**, **Why** and **Predicted** filled in, and **Observed** set to `pending`. In **Why**, write how the component actually behaves, not only what you change: the next problem may show a different symptom. Write the prediction before testing, as checks that can pass or fail. When an attempt shows a new symptom or error, add it to `aliases`.
 
 ## After validation
 
@@ -48,9 +48,9 @@ Fill **Observed** with the evidence: the test, run id or log line, and passed/to
 
 Set `status` to `resolved` only with evidence and nothing pending or open. Replacing an attempt does not close its risks. Append the replacement; in earlier attempts only update **Kept** and close **Open** checks with explicit disposition/evidence (see templates). Preserve everything else.
 
-Every time you create a note or add or complete an attempt, update that note's line in `index.md` in the same change. A note missing from the index is an incomplete change. When you work on a component, look at the index for open predictions about it: closing them is part of the work.
+Every time you create a note or add or complete an attempt, update that note's line in `index.md` in the same change. Its **What it covers** names the problem (symptom and component), not the outcome. A note missing from the index is an incomplete change. When you work on a component, look at the index for open predictions about it: closing them is part of the work.
 
-Run `python3 scripts/check_sim.py <memory folder>` from this skill's folder. It only reads, checking identities and index consistency and listing pending/open attempts. It cannot verify evidence truth, summary meaning or append-only history.
+Run `python3 scripts/check_sim.py <memory folder>` from this skill's folder. It only reads, checking identities, index consistency and search aliases and listing pending/open attempts. It cannot verify evidence truth, summary meaning or append-only history.
 
 ## Rules
 

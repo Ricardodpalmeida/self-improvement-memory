@@ -5,9 +5,11 @@ Usage: python3 check_sim.py <memory folder>
 
 Reports notes missing from index.md, index lines without a note, index
 lines whose status, open/pending state or last-attempt date disagree with
-the note, malformed identities/frontmatter, and unreadable data.
+the note, malformed identities/frontmatter, notes without search aliases,
+and unreadable data.
 Open/pending attempts are notices unless the note claims to be resolved.
-Exit code 1 when the index and the notes disagree, 0 otherwise.
+Exit code 1 when the index and the notes disagree or a note has no
+aliases, 0 otherwise.
 Writes nothing.
 """
 import re
@@ -35,6 +37,28 @@ def frontmatter(text):
             key, value = line.split(":", 1)
             fields[key.strip()] = value.strip()
     return fields
+
+
+def has_aliases(text):
+    """True when the frontmatter lists at least one alias, flow or block style."""
+    lines = text.splitlines()
+    end = lines.index("---", 1)
+    for i in range(1, end):
+        key, _, value = lines[i].partition(":")
+        if key.strip() != "aliases":
+            continue
+        value = value.strip()
+        if value.startswith("[") and value.endswith("]"):
+            return bool(value[1:-1].strip(" ,"))
+        if value not in ("", "~", "null"):
+            return True
+        items = []
+        for line in lines[i + 1:end]:
+            if not line.lstrip().startswith("-"):
+                break
+            items.append(line.lstrip()[1:].strip())
+        return any(items)
+    return False
 
 
 def closed(value):
@@ -74,7 +98,7 @@ def main(argv):
         return 2
     root = Path(argv[1]).expanduser()
     index = root / "index.md"
-    problems, notices = [], []
+    problems, notices, unaliased = [], [], []
     index_text = read_text(index, problems)
     if index_text is None:
         print("INDEX  " + problems[0])
@@ -118,6 +142,8 @@ def main(argv):
         if note_id in notes:
             problems.append(f"{path.name}: id {note_id} also used by {notes[note_id][0].name}")
             continue
+        if not has_aliases(text):
+            unaliased.append(f"{note_id}: no search aliases")
         notes[note_id] = (path, meta, list(attempts(text)))
 
     for note_id, (path, meta, tried) in notes.items():
@@ -158,11 +184,13 @@ def main(argv):
     print(f"{len(notes)} notes, {sum(len(n[2]) for n in notes.values())} attempts")
     for line in problems:
         print("INDEX  " + line)
+    for line in unaliased:
+        print("ALIASES " + line)
     for line in notices:
         print("OPEN   " + line)
     if not problems:
         print("index and notes agree")
-    return 1 if problems else 0
+    return 1 if problems or unaliased else 0
 
 
 if __name__ == "__main__":

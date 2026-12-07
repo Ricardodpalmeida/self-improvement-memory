@@ -3,7 +3,7 @@ id: P-002
 name: An upgraded dependency may have broken the nightly job
 status: open
 opened: 2026-11-28
-aliases: []
+aliases: [nightly job fails, failure after upgrade, dependency upgrade, compatibility regression]
 ---
 
 This is an invented, deliberately unresolved case. No successful production run is claimed.
