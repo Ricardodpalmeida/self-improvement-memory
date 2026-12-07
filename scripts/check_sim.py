@@ -5,11 +5,11 @@ Usage: python3 check_sim.py <memory folder>
 
 Reports notes missing from index.md, index lines without a note, index
 lines whose status, open/pending state or last-attempt date disagree with
-the note, malformed identities/frontmatter, notes without search aliases,
-and unreadable data.
+the note, malformed identities/frontmatter, notes without search aliases
+or whose aliases is not a valid YAML list, and unreadable data.
 Open/pending attempts are notices unless the note claims to be resolved.
-Exit code 1 when the index and the notes disagree or a note has no
-aliases, 0 otherwise.
+Exit code 1 when the index and the notes disagree or a note's aliases
+are missing, empty or not a valid YAML list, 0 otherwise.
 Writes nothing.
 """
 import re
@@ -39,8 +39,66 @@ def frontmatter(text):
     return fields
 
 
-def has_aliases(text):
-    """True when the frontmatter lists at least one alias, flow or block style."""
+PLAIN_START = tuple(":[]{},#&*!|>%@`?")
+
+
+def quoted_end(text, i):
+    """Index after the quote that closes the one at text[i], or -1."""
+    quote, i = text[i], i + 1
+    while i < len(text):
+        if quote == '"' and text[i] == "\\":
+            i += 2
+            continue
+        if text[i] == quote:
+            if quote == "'" and text[i + 1:i + 2] == "'":
+                i += 2
+                continue
+            return i + 1
+        i += 1
+    return -1
+
+
+def valid_item(item):
+    """A quoted scalar, or a plain one that YAML reads as a single string or number."""
+    if item[:1] in ("'", '"'):
+        return quoted_end(item, 0) == len(item)
+    return not (item.startswith(PLAIN_START) or item == "-" or item.startswith("- ")
+                or ": " in item or " #" in item or item.endswith(":"))
+
+
+def flow_items(value):
+    """Items of a flow list `[a, 'b']`, or None when brackets, quotes or commas are wrong."""
+    items, item, i = [], "", 1
+    while i < len(value):
+        char = value[i]
+        if char in "'\"" and not item.strip():
+            end = quoted_end(value, i)
+            if end < 0:
+                return None
+            item, i = item + value[i:end], end
+            continue
+        if char in "[{}":
+            return None
+        if char in ",]":
+            items.append(item.strip())
+            item = ""
+            if char == "]":
+                rest = value[i + 1:]
+                if rest.strip() and not re.match(r"\s+#", rest):
+                    return None
+                if len(items) > 1 and not items[-1]:
+                    items.pop()  # trailing comma
+                if items == [""]:
+                    return []
+                return items if all(items) else None
+        else:
+            item += char
+        i += 1
+    return None
+
+
+def alias_problem(text):
+    """None when `aliases` is a non-empty YAML list of plain or quoted keys."""
     lines = text.splitlines()
     end = lines.index("---", 1)
     for i in range(1, end):
@@ -48,17 +106,28 @@ def has_aliases(text):
         if key.strip() != "aliases":
             continue
         value = value.strip()
-        if value.startswith("[") and value.endswith("]"):
-            return bool(value[1:-1].strip(" ,"))
-        if value not in ("", "~", "null"):
-            return True
-        items = []
-        for line in lines[i + 1:end]:
-            if not line.lstrip().startswith("-"):
-                break
-            items.append(line.lstrip()[1:].strip())
-        return any(items)
-    return False
+        if value.startswith("["):
+            j = i + 1
+            while flow_items(value) is None and j < end and lines[j][:1] in (" ", "\t"):
+                value += " " + lines[j].strip()  # a flow list may continue on indented lines
+                j += 1
+            items = flow_items(value)
+        elif value in ("", "~", "null") or value.startswith("#"):
+            items = []
+            for line in lines[i + 1:end]:
+                line = line.strip()
+                if not line.startswith("-"):
+                    break
+                if line != "-" and not line.startswith("- "):
+                    return "aliases is not a valid YAML list"
+                if line[1:].strip():
+                    items.append(line[1:].strip())
+        else:
+            return "aliases is not a valid YAML list"
+        if items is None or not all(valid_item(item) for item in items):
+            return "aliases is not a valid YAML list"
+        return None if items else "no search aliases"
+    return "no search aliases"
 
 
 def closed(value):
@@ -142,8 +211,9 @@ def main(argv):
         if note_id in notes:
             problems.append(f"{path.name}: id {note_id} also used by {notes[note_id][0].name}")
             continue
-        if not has_aliases(text):
-            unaliased.append(f"{note_id}: no search aliases")
+        problem = alias_problem(text)
+        if problem:
+            unaliased.append(f"{note_id}: {problem}")
         notes[note_id] = (path, meta, list(attempts(text)))
 
     for note_id, (path, meta, tried) in notes.items():

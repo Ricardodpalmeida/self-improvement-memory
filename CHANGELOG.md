@@ -5,6 +5,7 @@
 - Notes are written to be found: `aliases` holds search keys (the literal error text, the ids of the job, tool, script or file, and the symptom in plain words), and an attempt that shows a new symptom adds it. Merged ids stay in `aliases` as before.
 - The index **What it covers** cell names the problem (symptom and component), not the outcome.
 - `scripts/check_sim.py` reports `ALIASES P-NNN: no search aliases` for a note whose `aliases` is missing or empty and exits 1, like the other problems. Notes written with earlier versions and `aliases: []` need keys before the check passes again. Still stdlib only and read-only.
+- `scripts/check_sim.py` also reports `ALIASES P-NNN: aliases is not a valid YAML list` and exits 1 when an `aliases` flow or block list has unbalanced brackets or quotes, an empty item, or an unquoted key that YAML would not read as one scalar, such as `:1001` or `HTTP 504: timeout`. Quote such keys. Regressions cover malformed lists, and a PyYAML cross-check runs only where PyYAML is installed.
 - The example notes carry aliases; new regressions cover empty and non-empty aliases.
 
 ## 1.3.0 (2026-12-04)

@@ -27,7 +27,7 @@ aliases: [<literal error text>, <job, tool, script or file id>, <symptom in plai
 - **Backfilled:** no
 ```
 
-Fill `aliases` with search keys: the literal error or log text, the ids of the job, tool, script or file, and the symptom as a user or agent would describe it (for example `bot silent`). Add keys when an attempt shows a new symptom; keep merged ids there too. Quote a key that contains `: `, `,` or ` #`, starts with a YAML indicator such as `@`, `[` or `{`, or is only digits. `scripts/check_sim.py` reports a note without aliases.
+Fill `aliases` with search keys: the literal error or log text, the ids of the job, tool, script or file, and the symptom as a user or agent would describe it (for example `bot silent`). Add keys when an attempt shows a new symptom; keep merged ids there too. Quote a key that contains `: `, `,` or ` #`, starts with a YAML indicator such as `:`, `@`, `[` or `{`, or is only digits (for example `':1001'`). `scripts/check_sim.py` reports a note without aliases or whose `aliases` is not a valid YAML list.
 
 Keep **What**, **Why**, **Predicted**, **Observed** and **Kept**. Set **Observed** to `pending` until there is concrete external evidence. After that, empty auxiliary fields (**Fixed**, **Missed**, **Open**, **Links**, **Backfilled**) may be omitted when they mean `none` or `no`; preserve any nonempty checks and evidence links. Set **Backfilled** to `yes` for attempts reconstructed later. Older notes may lack **Fixed**, **Missed** and **Open**; leave them as they are. Missing **Observed** never proves success.
 
