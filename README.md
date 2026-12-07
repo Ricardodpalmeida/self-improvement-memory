@@ -94,19 +94,20 @@ A paired benchmark of release 1.3.1 ran nine recurring problems from a real inst
 
 | | Without memory | With memory |
 | --- | --- | --- |
-| Reached the working fix, no known trap | 35 of 54 | **42 of 54** |
+| Reached the working fix, no known trap | 37 of 54 | **46 of 54** |
 | Gave a concrete verification step | 48 of 54 | **54 of 54** |
 | Named the stored past problem | 12 of 54 | **54 of 54** |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-131-dark.svg">
-  <img width="560" alt="Release 1.3.1: 35 of 54 successful diagnoses without memory, 42 of 54 with memory. Paired results for all nine cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-131-light.svg">
+  <img width="560" alt="Release 1.3.1: 37 of 54 successful diagnoses without memory, 46 of 54 with memory. Paired results for all nine cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-131-light.svg">
 </picture>
 
 - The gain is largest where the cause was recorded only in the memory.
 - Agents found the right note from their own description of the symptom, and 30 of 36 runs with file tools searched before reading.
 - Where an earlier report already held the fix, both conditions found it.
-- The memory does not stop every wrong turn: 5 answers with it fell into a known trap, against 3 without it.
+- The memory does not stop every wrong turn: 2 answers with it still offered a step that had failed before (3 without it).
+- Three rubrics were corrected after the first grading and those cases graded again, blind; with the original rubrics the result was 35 of 54 against 42 of 54.
 
 Method, per-case results, limits and the earlier rounds of release 1.1.0 are in [BENCHMARK.md](BENCHMARK.md).
 

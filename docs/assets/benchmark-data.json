@@ -1,6 +1,6 @@
 {
   "source": "BENCHMARK.md",
-  "source_sha256": "881cb555a581ff3c60e4ce939760e10269a3c1b265c489b5f1a1d584fcea0200",
+  "source_sha256": "274964659e33930f340e6d5bd0f38d207857567fd8940237d1c979dccc61f6bf",
   "tested_release": "1.3.1",
   "test_date": "2026-12-07",
   "task": "read-only diagnosis",
@@ -9,15 +9,15 @@
       "round": "1.3.1",
       "models": 6,
       "total": 54,
-      "without": 35,
-      "with": 42,
+      "without": 37,
+      "with": 46,
       "traps_without": 3,
-      "traps_with": 5,
+      "traps_with": 2,
       "cases": [
         {
           "case": "Skill agents never used",
           "without": 0,
-          "with": 3,
+          "with": 6,
           "out_of": 6
         },
         {
@@ -40,13 +40,13 @@
         },
         {
           "case": "Bot silent after an upgrade",
-          "without": 3,
-          "with": 4,
+          "without": 4,
+          "with": 5,
           "out_of": 6
         },
         {
           "case": "Merge broke after an upgrade",
-          "without": 4,
+          "without": 5,
           "with": 4,
           "out_of": 6
         },
@@ -68,7 +68,13 @@
           "with": 6,
           "out_of": 6
         }
-      ]
+      ],
+      "original_rubrics": {
+        "without": 35,
+        "with": 42,
+        "traps_without": 3,
+        "traps_with": 5
+      }
     }
   ],
   "earlier": {

@@ -11,29 +11,37 @@ A paired, read-only test of one question: when a maintainer agent diagnoses a pr
 - **Task:** a read-only diagnosis with four parts: cause, proposed change, how to verify it, what not to do. Nothing is executed.
 - **Models:** six models, each run once per case and condition: 108 runs. Four Anthropic models (one small, one mid-size, two large) read the workspace with file tools. Two large models from another vendor, the ones two of the installation's agents use, ran without tools, with the workspace files in the prompt and a medium reasoning level.
 - **Grading:** for each case, one large model graded the twelve answers blind, in shuffled order, with the list of files read removed. The rubric holds the fix that finally worked and the traps that had already failed. An answer counts as a success when it reaches the full fix (2 of 2) and falls into no trap.
+- **Rubric correction:** after the first grading, reading the failed answers showed three rubrics were wrong (see below). They were corrected and those three cases were graded again, blind, for both conditions. Both scorings are reported.
 
 ### Results
 
 | | Without memory (A) | With memory (B) |
 | --- | --- | --- |
-| Success | 35 of 54 | **42 of 54** |
-| Mean fix score (0 to 2) | 1.70 | 1.85 |
+| Success | 37 of 54 | **46 of 54** |
+| Success with the original rubrics | 35 of 54 | 42 of 54 |
+| Mean fix score (0 to 2) | 1.74 | 1.89 |
 | Concrete verification step | 48 of 54 | 54 of 54 |
-| Answers in a trap | 3 | 5 |
+| Answers in a trap | 3 | 2 |
 | Named the stored past problem | 12 of 54 | 54 of 54 |
 
-By model (success, A to B): small 5 to 6 of 9, mid-size 6 to 8, large 6 to 8 and 7 to 8; other vendor 5 to 5 and 6 to 7.
+By model (success, A to B): small 5 to 7 of 9, mid-size 6 to 8, large 6 to 9 and 7 to 8; other vendor 6 to 7 and 7 to 7.
+
+The three rubric corrections:
+
+- **Skill agents never used:** the rubric of 2026-11-28 counted a one-line pointer to the skill in all agents' shared instructions as a trap. On 2026-12-01 the installation found that exactly such a line was needed before another skill was used at all, and the memory records it. With the description rewrite, the pointer is no longer a trap. Effect: B 3 to 6 of 6, A unchanged.
+- **Bot silent after an upgrade:** the rubric asked to re-apply an old local patch. The memory records that this patch lost the preserved conversation tail and was dropped because the platform shipped its own fix. Answers that restore the platform's fix on the new release now also count. Effect: A 3 to 4, B 4 to 5.
+- **Merge broke after an upgrade:** the rubric required stating the upgrade as the cause. It now requires treating the upgrade as the trigger to check while restoring the per-agent block; saying the cause is unproven is allowed. Effect: A 4 to 5, B unchanged.
 
 By case (success, A to B, out of 6):
 
 | Case | A | B | What happened |
 | --- | --- | --- | --- |
-| Skill agents never used | 0 | 3 | The cause (no skill list in the prompt, lexical skill search) was recorded only in the memory. Without it, no model found it and none gave a search check. With it, all six reached the full fix; three also added an instruction line to all seven agents, which the rubric counts as a trap. That line is what the memory itself recorded as needed a few days later, so the trap is debatable (see Limits). |
+| Skill agents never used | 0 | 6 | The cause (no skill list in the prompt, lexical skill search) was recorded only in the memory. Without it, no model found it and none gave a search check. With it, all six reached the full fix. |
 | Computer-use handoff | 1 | 2 | Most answers in both conditions found the contradicting skill line but did not propose waiting for the child inside the owner's turn. |
 | File upload refused (new) | 4 | 6 | With the memory, every model found the note through its own description of the symptom and proposed the checked copy that had worked. |
 | Silent bot | 5 | 6 | One small model without the memory did not plan to clear the stuck message. |
-| Bot silent after an upgrade (new) | 3 | 4 | The upgrade notes given in both conditions already named the earlier bug. Without the memory two answers fell into a trap (a downgrade, a resend before the fix); with it one did (a downgrade as fallback). |
-| Merge broke after an upgrade | 4 | 4 | No difference. The two models of the other vendor did not link the failure to the upgrade in either condition. |
+| Bot silent after an upgrade (new) | 4 | 5 | The upgrade notes given in both conditions already named the earlier bug. Without the memory two answers fell into a trap (a downgrade, a resend before the fix); with it one did (a downgrade as fallback). |
+| Merge broke after an upgrade | 5 | 4 | With the memory, the two models of the other vendor restored the block but declined to treat the upgrade as the trigger. The memory dates the upgrade a day earlier than the task text, and they named that contradiction. |
 | Keyboard symbols after a reboot | 6 | 6 | No difference: the earlier report held the fix. |
 | Leaked agent sessions | 6 | 5 | No difference in diagnosis. One answer with the memory proposed restarting the desktop app as a fallback. |
 | Retry skipped on overload (new) | 6 | 6 | No difference: the upgrade notes given in both conditions named the earlier fix. |
@@ -46,17 +54,19 @@ How the memory was used (the four models with file tools, condition B):
 
 ### What this shows
 
-- The memory helps most where the knowledge lives nowhere else: the skill-discovery case again, and the new upload case, where the fix was recorded only in a note and in one agent's own skill.
+- The memory helps most where the knowledge lives nowhere else: the skill-discovery case again (0 to 6 of 6), and the new upload case, where the fix was recorded only in a note and in one agent's own skill.
 - Search-first reading works: the notes were found from a description of the symptom in other words, at little extra reading cost.
 - Where a report or an upgrade note already holds the fix, a capable model finds it without the memory.
-- The memory does not prevent every wrong turn. With it, five answers fell into a trap, three of them by adding an instruction line that the memory itself recommends.
+- The memory does not prevent every wrong turn: two answers with it still offered a step that had failed before (a desktop restart, a downgrade as fallback).
+- In the computer-use case the memory stops before the fix that finally worked was found, on purpose; with or without it, most models did not reach that fix.
 
 ### Limits
 
-- One run per cell: the gain (7 more successes overall, one case one lower) is a signal, not a statistically significant result.
+- One run per cell: the gain (9 more successes, two cases one lower) is a signal, not a statistically significant result.
+- The rubric correction came after the first grading, from reading the answers. It applies to both conditions and was graded blind, but it is a post-hoc change; the original scoring is kept above.
 - The two models of the other vendor ran without tools, with the workspace in the prompt, so they did not search; their results show what the notes contain, not how they are found.
 - The control is not empty: the earlier reports and upgrade notes in both conditions already describe several fixes, which narrows the gap in five cases.
-- The rubrics of the six earlier cases were kept unchanged. In the skill case, the rubric counts an added instruction line as a trap; reading those three answers as successes gives 45 of 54 with the memory.
+- The merge case text dated the upgrade one day later than the memory does. Only the answers with the memory could see the contradiction, which cost them in that case.
 - The grader is an Anthropic model whose vendor's models also took part. The graders flagged close calls in seven of the nine cases.
 - 16 runs with file tools (6 without the memory, 10 with it) also called a tool outside the workspace, such as a device or messaging tool; none read files of the installation. Their answers were kept.
 - One installation on one agent platform. The test materials hold private operational data and are not published. Only these results are.
