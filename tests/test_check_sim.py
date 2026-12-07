@@ -69,8 +69,78 @@ class CheckerTests(unittest.TestCase):
         self.run_check(1, "invalid status")
 
     def test_exact_frontmatter_boundary(self):
-        self.change(self.note, "aliases: []\n---\n", "aliases: []\n---suffix\n")
+        self.change(self.note, "\n---\n\nThis", "\n---suffix\n\nThis")
         self.run_check(1, "frontmatter")
+
+    def test_note_without_search_aliases(self):
+        original = self.note.read_text()
+        aliases = next(line for line in original.splitlines(True) if line.startswith("aliases:"))
+        for replacement in ("aliases: []\n", "aliases: [ ]\n", "aliases:\n", "aliases: ~\n", ""):
+            with self.subTest(replacement=replacement):
+                self.note.write_text(original.replace(aliases, replacement, 1), encoding="utf-8")
+                output = self.run_check(1, "ALIASES P-001: no search aliases")
+                self.assertIn("index and notes agree", output)
+
+    def test_search_aliases_flow_or_block(self):
+        original = self.note.read_text()
+        aliases = next(line for line in original.splitlines(True) if line.startswith("aliases:"))
+        for replacement in ("aliases: [P-007]\n", 'aliases: ["HTTP 504: gateway timeout", search slow]\n',
+                            "aliases:\n  - request timed out\n  - P-007\n"):
+            with self.subTest(replacement=replacement):
+                self.note.write_text(original.replace(aliases, replacement, 1), encoding="utf-8")
+                self.assertNotIn("ALIASES", self.run_check())
+
+    def test_aliases_must_be_a_valid_yaml_list(self):
+        original = self.note.read_text()
+        aliases = next(line for line in original.splitlines(True) if line.startswith("aliases:"))
+        cases = (
+            # The P-025 line of 2026-12-07: an unquoted :1001 is a PyYAML ParserError.
+            ("aliases: [DISPLAY, gui.conf, :1001, :1002, NoMachine display number]\n", False),
+            ("aliases: [DISPLAY, gui.conf, ':1001', \":1002\", NoMachine display number]\n", True),
+            ("aliases: [HTTP 504: gateway timeout, search slow]\n", False),
+            ("aliases: ['HTTP 504: gateway timeout', search slow]\n", True),
+            ("aliases: [search slow, request timed out\n", False),
+            ("aliases: [search slow], extra]\n", False),
+            ("aliases: ['search slow, request timed out]\n", False),
+            ("aliases: [\"search slow', request]\n", False),
+            ("aliases: [6ea0b1f7, 497, search slow]\n", True),
+            ("aliases:\n  - :1001\n  - search slow\n", False),
+            ("aliases:\n  - ':1001'\n  - search slow\n", True),
+            ("aliases:\n  - HTTP 504: gateway timeout\n", False),
+            ("aliases: search slow\n", False),
+        )
+        for replacement, valid in cases:
+            with self.subTest(replacement=replacement):
+                self.note.write_text(original.replace(aliases, replacement, 1), encoding="utf-8")
+                if valid:
+                    self.assertNotIn("ALIASES", self.run_check())
+                else:
+                    self.run_check(1, "ALIASES P-001: aliases is not a valid YAML list")
+
+    def test_aliases_check_agrees_with_pyyaml(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML not installed; the checker itself stays stdlib only")
+        fixtures = (
+            "[a, b]", "[a, b,]", "[a ,b]", "[a] # comment", "[a,,b]", "[ , ]", "[a, b", "[a]b]",
+            "[:1001]", "[':1001']", "[\":1001\"]", "[a: b]", "['a: b']", "[a:]", "[a #b]", "[a#b]",
+            "['it''s', \"say \\\"hi\\\"\"]", "['a' b]", "[\"a]", "[a, [b]]", "[a, {b}]", "[foo[1]]",
+            "[@x]", "[`x`]", "[%x]", "[&x]", "[*x]", "[!x]", "[|x]", "[>x]", "[?x]", "[- x]", "[-x]",
+            "[a@b, a%b, a'b, a\"b, x::y, http://x, retention:snapshot_days, .pytest_cache]",
+            "[6ea0b1f7, 497, 06501277]", "search slow", "\n  - a\n  - ':1001'", "\n  - a\n  - b: c",
+        )
+        for value in fixtures:
+            with self.subTest(value=value):
+                text = f"---\nid: P-001\naliases: {value}\n---\n"
+                try:
+                    loaded = yaml.safe_load(text.split("---")[1])["aliases"]
+                    # A search key is a string or number; nested lists, mappings and nulls are not.
+                    expected = isinstance(loaded, list) and bool(loaded) and all(
+                        isinstance(item, (str, int, float)) for item in loaded)
+                except yaml.YAMLError:
+                    expected = False
+                self.assertEqual(checker.alias_problem(text) is None, expected)
 
     def test_boundary_at_eof_and_crlf(self):
         self.assertEqual(checker.frontmatter("---\nid: P-001\n---")["id"], "P-001")

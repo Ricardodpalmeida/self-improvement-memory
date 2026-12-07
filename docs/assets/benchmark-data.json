@@ -1,87 +1,164 @@
 {
   "source": "BENCHMARK.md",
-  "source_sha256": "90d3cab08b04eaff1248113f8d2144ef03cc9a38de8661d052447a93ef9c3152",
-  "tested_release": "1.1.0",
-  "test_date": "2026-11-28",
+  "source_sha256": "274964659e33930f340e6d5bd0f38d207857567fd8940237d1c979dccc61f6bf",
+  "tested_release": "1.3.1",
+  "test_date": "2026-12-07",
   "task": "read-only diagnosis",
   "rounds": [
     {
-      "round": 1,
-      "models": 4,
-      "total": 24,
-      "without": 17,
-      "with": 22,
+      "round": "1.3.1",
+      "models": 6,
+      "total": 54,
+      "without": 37,
+      "with": 46,
+      "traps_without": 3,
+      "traps_with": 2,
       "cases": [
         {
           "case": "Skill agents never used",
           "without": 0,
-          "with": 4
-        },
-        {
-          "case": "Merge broke after an upgrade",
-          "without": 3,
-          "with": 4
+          "with": 6,
+          "out_of": 6
         },
         {
           "case": "Computer-use handoff",
-          "without": 2,
-          "with": 2
+          "without": 1,
+          "with": 2,
+          "out_of": 6
+        },
+        {
+          "case": "File upload refused",
+          "without": 4,
+          "with": 6,
+          "out_of": 6
         },
         {
           "case": "Silent bot",
-          "without": 4,
-          "with": 4
+          "without": 5,
+          "with": 6,
+          "out_of": 6
         },
         {
-          "case": "Keyboard symbols after a reboot",
+          "case": "Bot silent after an upgrade",
           "without": 4,
-          "with": 4
-        },
-        {
-          "case": "Leaked agent sessions",
-          "without": 4,
-          "with": 4
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "models": 2,
-      "total": 12,
-      "without": 8,
-      "with": 10,
-      "cases": [
-        {
-          "case": "Skill agents never used",
-          "without": 0,
-          "with": 2
+          "with": 5,
+          "out_of": 6
         },
         {
           "case": "Merge broke after an upgrade",
-          "without": 2,
-          "with": 2
-        },
-        {
-          "case": "Computer-use handoff",
-          "without": 0,
-          "with": 0
-        },
-        {
-          "case": "Silent bot",
-          "without": 2,
-          "with": 2
+          "without": 5,
+          "with": 4,
+          "out_of": 6
         },
         {
           "case": "Keyboard symbols after a reboot",
-          "without": 2,
-          "with": 2
+          "without": 6,
+          "with": 6,
+          "out_of": 6
         },
         {
           "case": "Leaked agent sessions",
-          "without": 2,
-          "with": 2
+          "without": 6,
+          "with": 5,
+          "out_of": 6
+        },
+        {
+          "case": "Retry skipped on overload",
+          "without": 6,
+          "with": 6,
+          "out_of": 6
         }
-      ]
+      ],
+      "original_rubrics": {
+        "without": 35,
+        "with": 42,
+        "traps_without": 3,
+        "traps_with": 5
+      }
     }
-  ]
+  ],
+  "earlier": {
+    "tested_release": "1.1.0",
+    "test_date": "2026-11-28",
+    "rounds": [
+      {
+        "round": 1,
+        "models": 4,
+        "total": 24,
+        "without": 17,
+        "with": 22,
+        "cases": [
+          {
+            "case": "Skill agents never used",
+            "without": 0,
+            "with": 4
+          },
+          {
+            "case": "Merge broke after an upgrade",
+            "without": 3,
+            "with": 4
+          },
+          {
+            "case": "Computer-use handoff",
+            "without": 2,
+            "with": 2
+          },
+          {
+            "case": "Silent bot",
+            "without": 4,
+            "with": 4
+          },
+          {
+            "case": "Keyboard symbols after a reboot",
+            "without": 4,
+            "with": 4
+          },
+          {
+            "case": "Leaked agent sessions",
+            "without": 4,
+            "with": 4
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "models": 2,
+        "total": 12,
+        "without": 8,
+        "with": 10,
+        "cases": [
+          {
+            "case": "Skill agents never used",
+            "without": 0,
+            "with": 2
+          },
+          {
+            "case": "Merge broke after an upgrade",
+            "without": 2,
+            "with": 2
+          },
+          {
+            "case": "Computer-use handoff",
+            "without": 0,
+            "with": 0
+          },
+          {
+            "case": "Silent bot",
+            "without": 2,
+            "with": 2
+          },
+          {
+            "case": "Keyboard symbols after a reboot",
+            "without": 2,
+            "with": 2
+          },
+          {
+            "case": "Leaked agent sessions",
+            "without": 2,
+            "with": 2
+          }
+        ]
+      }
+    ]
+  }
 }

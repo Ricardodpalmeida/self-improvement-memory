@@ -56,15 +56,15 @@ For an agent without skill support, clone the folder anywhere and add one line t
 
 | When | The agent |
 | --- | --- |
-| **Before a change** | Reads `index.md` and searches the notes for the symptom. Treats past attempts as evidence, not orders, weighed by how close their agent, model and version are. Retries a failed direction only with new evidence, and reads why a rule was added before removing it. |
+| **Before a change** | Searches the notes and `index.md` for the symptom, error text and component, then reads only the matching notes and index rows. Treats past attempts as evidence, not orders, weighed by how close their agent, model and version are. Retries a failed direction only with new evidence, and reads why a rule was added before removing it. |
 | **Before the test** | Appends the attempt: what it changes, why, and what it predicts, as checks that can pass or fail. |
 | **After validation** | Sorts each check into fixed, missed or still open, with outside evidence, and updates the index line in the same change. |
 
-Notes are append-only: a replaced fix stays in the note, so the next reader sees what was tried and why it went. `scripts/check_sim.py` checks, read-only, that the index and the notes agree and lists the predictions still open.
+Notes are append-only: a replaced fix stays in the note, so the next reader sees what was tried and why it went. `scripts/check_sim.py` checks, read-only, that the index and the notes agree and that every note has search aliases, and lists the predictions still open.
 
 ## See a note
 
-The index is the only file read up front. Each row points to one problem (from the [example folder](examples/sim/index.md)):
+The index keeps one short row per problem; the agent searches it with the notes and reads only the rows that match. Each row points to one problem (from the [example folder](examples/sim/index.md)):
 
 | Note | Status | What it covers | Open predictions | Last attempt |
 | --- | --- | --- | --- | --- |
@@ -90,35 +90,26 @@ The [templates](references/templates.md) explain every field, closure and shared
 
 ## Does it help?
 
-A paired benchmark ran six recurring problems from a real installation of seven agents through four models, with and without the memory, graded blind against the fix that finally worked:
+A paired benchmark of release 1.3.1 ran nine recurring problems from a real installation of seven agents through six models, with and without the memory, graded blind against the fix that finally worked:
 
 | | Without memory | With memory |
 | --- | --- | --- |
-| Reached the working fix, no known trap | 17 of 24 | **22 of 24** |
-| Gave a concrete verification step | 20 of 24 | **24 of 24** |
+| Reached the working fix, no known trap | 37 of 54 | **46 of 54** |
+| Gave a concrete verification step | 48 of 54 | **54 of 54** |
+| Named the stored past problem | 12 of 54 | **54 of 54** |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-dark.svg">
-  <img width="560" alt="Round 1: 17 of 24 successful diagnoses without memory, 22 of 24 with memory. Paired results for all six cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-131-dark.svg">
+  <img width="560" alt="Release 1.3.1: 37 of 54 successful diagnoses without memory, 46 of 54 with memory. Paired results for all nine cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-131-light.svg">
 </picture>
 
-- The gain is largest where the cause was recorded only in the memory, and for the smallest model.
+- The gain is largest where the cause was recorded only in the memory.
+- Agents found the right note from their own description of the symptom, and 30 of 36 runs with file tools searched before reading.
 - Where an earlier report already held the fix, both conditions found it.
-- A second round with two large models from another vendor gave 8 of 12 without the memory and 10 of 12 with it. Again, all of the gain came from the case whose cause was recorded only in the memory.
+- The memory does not stop every wrong turn: 2 answers with it still offered a step that had failed before (3 without it).
+- Three rubrics were corrected after the first grading and those cases graded again, blind; with the original rubrics the result was 35 of 54 against 42 of 54.
 
-Method, per-case results and limits are in [BENCHMARK.md](BENCHMARK.md).
-
-<details>
-<summary>Round 2 chart</summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-round2-dark.svg">
-  <img width="480" alt="Round 2: 8 of 12 successful diagnoses without memory, 10 of 12 with memory. Paired results for all six cases, including ties." src="https://raw.githubusercontent.com/Ricardodpalmeida/self-improvement-memory/main/.github/assets/benchmark-round2-light.svg">
-</picture>
-
-</details>
+Method, per-case results, limits and the earlier rounds of release 1.1.0 are in [BENCHMARK.md](BENCHMARK.md).
 
 ## Research basis
 
@@ -135,7 +126,7 @@ SIM is an independent implementation of the idea in *Self-Improvement Memory Ena
 
 <br>
 
-No. The agent reads the index and searches the notes for the symptom. It opens only the notes that match.
+No. The agent searches the notes and the index for the symptom and opens only the notes and index rows that match. It reads the whole index only when the search finds nothing.
 
 </details>
 
@@ -171,12 +162,12 @@ Only for the optional read-only checker, `scripts/check_sim.py`, which uses the 
 ```
 SKILL.md                   when to use the memory and the before and after steps
 references/templates.md    templates, closure and shared-write guidance
-scripts/check_sim.py       read-only identity/index consistency check
+scripts/check_sim.py       read-only identity/index/aliases consistency check
 examples/                  invented notes and local HTTP evidence fixture
 tests/                     developer-only regressions and equal-information case
 docs/                      project page and historical benchmark assets
 CITATION.cff               citation metadata
-BENCHMARK.md               method and results of the first benchmark
+BENCHMARK.md               method and results of the benchmarks
 CHANGELOG.md               release notes
 ```
 

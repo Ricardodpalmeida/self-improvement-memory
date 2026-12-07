@@ -27,20 +27,20 @@ Based on [*Self-Improvement Memory Enables Continual Recursive Self-Improvement*
 
 Use the folder the user or the agent's instructions name. Otherwise use `.sim/` at the root of the project or workspace being maintained. When several agents on one machine maintain the same setup, they share one folder in that setup's home, for example `~/.openclaw/sim/` on OpenClaw. Create the folder and its `index.md` on first use, from `references/templates.md`.
 
-- `index.md`: one line per note with its status, what it covers, its open predictions and the date of its last attempt.
+- `index.md`: one short line per note with its status, what it covers, its open predictions and the date of its last attempt. Details stay in the note.
 - `P-NNN-<slug>.md`: one note per recurring problem.
 
 For shared writes, use existing host serialization or exclusive creation where available; reread the index and directory before allocating IDs or updating rows. Rereading alone is not mutual exclusion. Never overwrite another history on collision: preserve both, reconcile IDs/aliases and index rows, then validate. See shared-write guidance in `references/templates.md`.
 
 ## Before a change
 
-1. Read `index.md`, then search the notes for the symptom, component and error text with available search tools.
+1. Search first, read second. Search the memory folder (notes and `index.md` together) for the error text, component and symptom with a search that lists matching files, for example `rg -l` or `grep -ril`. Then read only the matching notes, and from `index.md` only the matching rows, for example by searching it for their ids. Read the whole index only when the search finds nothing and you need to browse.
 2. If a note explains the current failure, read its attempts. Treat them as evidence, not orders: you may choose a different change.
 3. Weigh each attempt by how close its setting is to yours. An attempt on the same agent, model and version counts most. After an upgrade, a model change or a move to another machine, re-check an old fix before reusing it.
 4. Retry a direction that already failed only when new evidence justifies it, and say what the new evidence is.
 5. Before removing or reverting a rule, setting or instruction, search for it and read the **Why** of the attempt that added it. Keep what still serves that reason, even if the way it is done has to change.
-6. If no note fits, create the next `P-NNN-<slug>.md` from the note template in `references/templates.md`.
-7. Append the new attempt with **What**, **Why** and **Predicted** filled in, and **Observed** set to `pending`. In **Why**, write how the component actually behaves, not only what you change: the next problem may show a different symptom. Write the prediction before testing, as checks that can pass or fail.
+6. If no note fits, create the next `P-NNN-<slug>.md` from the note template in `references/templates.md`. Fill `aliases` with the words a later reader would search for: the literal error text, the ids of the job, tool, script or file, and the symptom in plain words.
+7. Append the new attempt with **What**, **Why** and **Predicted** filled in, and **Observed** set to `pending`. In **Why**, write how the component actually behaves, not only what you change: the next problem may show a different symptom. Write the prediction before testing, as checks that can pass or fail. When an attempt shows a new symptom or error, add it to `aliases`.
 
 ## After validation
 
@@ -48,9 +48,9 @@ Fill **Observed** with the evidence: the test, run id or log line, and passed/to
 
 Set `status` to `resolved` only with evidence and nothing pending or open. Replacing an attempt does not close its risks. Append the replacement; in earlier attempts only update **Kept** and close **Open** checks with explicit disposition/evidence (see templates). Preserve everything else.
 
-Every time you create a note or add or complete an attempt, update that note's line in `index.md` in the same change. A note missing from the index is an incomplete change. When you work on a component, look at the index for open predictions about it: closing them is part of the work.
+Every time you create a note or add or complete an attempt, update that note's line in `index.md` in the same change. Its **What it covers** names the problem (symptom and component), not the outcome. A note missing from the index is an incomplete change. When you work on a component, search the index for open predictions about it: closing them is part of the work.
 
-Run `python3 scripts/check_sim.py <memory folder>` from this skill's folder. It only reads, checking identities and index consistency and listing pending/open attempts. It cannot verify evidence truth, summary meaning or append-only history.
+Run `python3 scripts/check_sim.py <memory folder>` from this skill's folder. It only reads, checking identities, index consistency and search aliases and listing pending/open attempts. It cannot verify evidence truth, summary meaning or append-only history.
 
 ## Rules
 
@@ -58,5 +58,5 @@ Run `python3 scripts/check_sim.py <memory folder>` from this skill's folder. It 
 - When notes move to another machine or project, keep them whole; new attempts name where they ran in **Who**.
 - Link evidence (backups, reports, commits); do not copy logs or other files' contents.
 - Never write secrets, tokens or personal data.
-- Read on demand with search; do not load the whole memory into context.
+- Read on demand with search; do not load the whole memory, or the whole index, into context.
 - Scope: this skill reads the memory folder and appends to the Markdown notes and the index in it, and its script only reads that folder. The harness change it records is made by your normal workflow, under your normal permissions; beyond search and that script, the skill itself runs no commands, edits no code or config and uses no network.

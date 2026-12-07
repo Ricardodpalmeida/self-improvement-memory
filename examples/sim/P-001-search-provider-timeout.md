@@ -3,7 +3,7 @@ id: P-001
 name: The selected search provider does not respond within the request budget
 status: resolved
 opened: 2026-11-28
-aliases: []
+aliases: [search provider timeout, request timed out, search returns nothing, search-demo-20261128T185403Z]
 ---
 
 This is an invented case. The observations below come from the executed local HTTP fixture, not a production search provider.

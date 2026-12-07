@@ -41,7 +41,7 @@ class WriteReadCase(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="sim-loop-", dir=ROOT / "tests") as temporary:
             memory = Path(temporary)
             note = memory / "P-001-export-date.md"
-            metadata = "---\nid: P-001\nname: Export timezone mismatch\nstatus: open\nopened: 2026-12-04\naliases: []\n---\n\n"
+            metadata = "---\nid: P-001\nname: Export timezone mismatch\nstatus: open\nopened: 2026-12-04\naliases: [export timezone mismatch, wrong export date]\n---\n\n"
             with note.open("x", encoding="utf-8") as handle:
                 handle.write(metadata + "## Attempt 2026-12-04 use UTC\n" + sim + "\n")
             original = note.read_bytes()

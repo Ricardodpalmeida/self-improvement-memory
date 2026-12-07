@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.1 (2026-12-07)
+
+- Notes are written to be found: `aliases` holds search keys (the literal error text, the ids of the job, tool, script or file, and the symptom in plain words), and an attempt that shows a new symptom adds it. Merged ids stay in `aliases` as before.
+- The index **What it covers** cell names the problem (symptom and component), not the outcome.
+- `scripts/check_sim.py` reports `ALIASES P-NNN: no search aliases` for a note whose `aliases` is missing or empty and exits 1, like the other problems. Notes written with earlier versions and `aliases: []` need keys before the check passes again. Still stdlib only and read-only.
+- `scripts/check_sim.py` also reports `ALIASES P-NNN: aliases is not a valid YAML list` and exits 1 when an `aliases` flow or block list has unbalanced brackets or quotes, an empty item, or an unquoted key that YAML would not read as one scalar, such as `:1001` or `HTTP 504: timeout`. Quote such keys. Regressions cover malformed lists, and a PyYAML cross-check runs only where PyYAML is installed.
+- The example notes carry aliases; new regressions cover empty and non-empty aliases.
+- Search first, read second: before a change, search the notes and `index.md` together with a file-listing search, then read only the matching notes and index rows; read the whole index only when the search finds nothing. Index cells stay short (one sentence for **What it covers**, a short list for **Open predictions**); details stay in the note.
+- Benchmark rerun for this release against a control with no memory: nine cases (three new), six models, 108 runs, graded blind. BENCHMARK.md, the README and the project page show the new results; the earlier rounds of 1.1.0 stay in BENCHMARK.md.
+
 ## 1.3.0 (2026-12-04)
 
 - Preserve escaped literal pipes in index free-text cells and accept terminal `.`, `!` or `?` on explicit closure markers without accepting arbitrary prose or missing observations.
